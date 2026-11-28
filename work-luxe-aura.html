@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Aura - Premium Salon & Spa</title>
+    
+    <!-- Icons & Fonts -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --text-light: #e0e0e0;
+            --text-muted: #888888;
+            --glass: rgba(10, 10, 10, 0.7);
+            --border: rgba(212, 175, 55, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--darker);
+            color: var(--text-light);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, .logo { font-family: 'Cormorant Garamond', serif; }
+
+        /* --- GLOBAL ANIMATIONS --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+
+        @keyframes kenBurns { 0% { transform: scale(1); } 100% { transform: scale(1.15); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* --- GLOBAL BUTTON --- */
+        .btn-gold {
+            position: relative; display: inline-flex; align-items: center; gap: 10px;
+            padding: 14px 30px; background: transparent; color: var(--gold);
+            border: 1px solid var(--gold); font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+            cursor: pointer; overflow: hidden; transition: 0.4s; z-index: 1;
+            text-decoration: none; border-radius: 3px;
+        }
+        .btn-gold::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: var(--gold); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1;
+        }
+        .btn-gold:hover { color: var(--dark); }
+        .btn-gold:hover::before { transform: translateX(100%); }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+            background: var(--glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            transform: translateY(-100%); animation: slideDown 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideDown { to { transform: translateY(0); } }
+        
+        .logo { font-size: 2rem; color: var(--gold); letter-spacing: 2px; font-weight: 600; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--text-light); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; position: relative; }
+        .nav-links a::after {
+            content: ''; position: absolute; left: 0; bottom: -5px; width: 100%; height: 1px;
+            background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.4s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--gold); cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            position: relative; height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; padding: 0 5%; overflow: hidden;
+            text-align: center;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+            background: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2000&auto=format&fit=crop') center/cover;
+            animation: kenBurns 20s linear infinite alternate;
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.7) 0%, rgba(5,5,5,0.9) 100%);
+        }
+        
+        .hero-content { max-width: 900px; z-index: 1; margin-top: 50px; }
+        .hero-subtitle { color: var(--gold); font-size: 1.1rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 20px; display: block; }
+        .hero-title { font-size: clamp(3.5rem, 6vw, 5.5rem); line-height: 1.1; margin-bottom: 25px; color: var(--white); }
+        .hero-title i { color: var(--gold); font-style: italic; }
+        .hero-desc { font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; }
+
+        .hero-widget {
+            display: flex; gap: 15px; background: rgba(10, 10, 10, 0.6); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); padding: 15px; border-radius: 50px; z-index: 1;
+            animation: float 6s ease-in-out infinite; justify-content: center; flex-wrap: wrap;
+        }
+        .mini-input {
+            padding: 12px 25px; background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+            border-radius: 30px; color: var(--white); font-family: 'Montserrat', sans-serif; outline: none; transition: 0.3s;
+        }
+        .mini-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.1); }
+        .hero-widget .btn-gold { border-radius: 30px; margin: 0; }
+
+        /* --- GLOBAL SECTION STYLES --- */
+        section:not(#hero) { padding: 120px 5%; }
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-subtitle { color: var(--gold); font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; display: block; }
+        .section-header h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--white); margin-bottom: 20px; }
+        .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+        /* --- ABOUT SECTION --- */
+        #about { background: var(--dark); }
+        .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .about-images { position: relative; height: 500px; }
+        .img-back { position: absolute; top: 0; left: 0; width: 70%; height: 80%; object-fit: cover; border-radius: 10px; opacity: 0.7; }
+        .img-front { position: absolute; bottom: 0; right: 0; width: 60%; height: 70%; object-fit: cover; border-radius: 10px; border: 5px solid var(--dark); z-index: 2; box-shadow: -15px 15px 30px rgba(0,0,0,0.5); }
+        .about-text h2 { font-size: 3rem; color: var(--white); margin-bottom: 25px; font-family: 'Cormorant Garamond', serif; }
+        .about-text h2 i { color: var(--gold); }
+        .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; font-size: 1rem; }
+
+        /* --- SERVICES SECTION --- */
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .service-card { position: relative; height: 450px; border-radius: 15px; overflow: hidden; cursor: pointer; transform-style: preserve-3d; perspective: 1000px; }
+        .service-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .service-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%); transition: opacity 0.5s ease; }
+        .service-content { position: absolute; bottom: 30px; left: 30px; right: 30px; z-index: 2; transform: translateZ(30px); }
+        .service-content h3 { font-size: 1.8rem; color: var(--gold); margin-bottom: 10px; }
+        .service-content p { font-size: 0.9rem; color: var(--text-light); opacity: 0.8; }
+        .service-card:hover img { transform: scale(1.1); }
+        .service-card:hover { box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4); }
+
+        /* --- TESTIMONIALS SECTION (UPDATED FIXES) --- */
+        #reviews { background: var(--dark); overflow: hidden; padding-bottom: 150px; }
+        
+        .reviews-slider-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            padding: 30px 0; /* Prevents box-shadow/hover transform from clipping */
+        }
+
+        .reviews-track {
+            display: flex;
+            gap: 40px; /* Increased gap */
+            width: max-content;
+            animation: infiniteScroll 30s linear infinite;
+            align-items: center;
+        }
+
+        /* Pause animation on hover */
+        .reviews-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes infiniteScroll {
+            0% { transform: translateX(0); }
+            /* Translate by exactly half the width (which is 1 set of reviews + gap) */
+            100% { transform: translateX(calc(-50% - 20px)); }
+        }
+
+        .review-card {
+            width: 420px; /* Wider card */
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.03); 
+            border: 1px solid var(--border); 
+            padding: 60px 40px; /* Increased inner padding */
+            border-radius: 15px; 
+            text-align: center; 
+            transition: 0.4s; 
+        }
+
+        .review-card:hover { 
+            transform: translateY(-15px); 
+            background: rgba(255,255,255,0.05); 
+            border-color: var(--gold); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); /* Added glow/shadow */
+        }
+
+        .quote-icon { font-size: 2rem; color: var(--gold); margin-bottom: 25px; opacity: 0.5; }
+        .review-text { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--text-light); line-height: 1.8; margin-bottom: 25px; }
+        .client-name { color: var(--gold); font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px; }
+
+
+        /* --- FULL BOOKING FORM SECTION --- */
+        #booking { background: #030303; display: flex; justify-content: center; }
+        .booking-container { display: grid; grid-template-columns: 1fr 1fr; max-width: 1200px; width: 100%; background: var(--dark); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .booking-img-wrapper { width: 100%; height: 100%; min-height: 400px; }
+        .booking-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .booking-form-wrap { padding: 60px; }
+        .booking-form-wrap h2 { font-size: 2.5rem; color: var(--gold); margin-bottom: 10px; font-family: 'Cormorant Garamond', serif; }
+        .booking-form-wrap p { color: var(--text-muted); margin-bottom: 40px; font-size: 0.9rem; }
+        .input-group { position: relative; margin-bottom: 35px; overflow: hidden; }
+        .input-group input, .input-group select { width: 100%; padding: 10px 0; font-size: 1rem; color: var(--white); background: transparent; border: none; border-bottom: 1px solid var(--text-muted); outline: none; font-family: 'Montserrat', sans-serif; }
+        .input-group label { position: absolute; top: 10px; left: 0; color: var(--text-muted); pointer-events: none; transition: 0.3s ease all; font-size: 1rem; }
+        .input-group input:focus ~ label, .input-group input:valid ~ label { top: -15px; font-size: 0.8rem; color: var(--gold); }
+        .input-group .line { position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--gold); transform: translateX(-100%); transition: transform 0.4s ease; }
+        .input-group input:focus ~ .line, .input-group select:focus ~ .line { transform: translateX(0); }
+
+        /* --- PREMIUM FOOTER --- */
+        footer { background: var(--darker); padding: 100px 5% 40px; border-top: 1px solid var(--border); overflow: hidden; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .footer-brand p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 25px; max-width: 300px; }
+        .newsletter { display: flex; border-bottom: 1px solid var(--text-muted); padding-bottom: 10px; max-width: 300px; }
+        .newsletter input { flex: 1; background: transparent; border: none; outline: none; color: var(--white); font-family: 'Montserrat', sans-serif; }
+        .newsletter button { background: none; border: none; color: var(--gold); cursor: pointer; transition: 0.3s; }
+        .newsletter button:hover { transform: translateX(5px); }
+        footer h4 { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { color: var(--text-light); text-decoration: none; font-size: 0.95rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+        .footer-contact p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 10px; }
+        .footer-huge { max-width: 1200px; margin: 0 auto; padding: 60px 0 30px; font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 12vw, 150px); text-align: center; color: transparent; -webkit-text-stroke: 1px rgba(212, 175, 55, 0.3); letter-spacing: 5px; line-height: 1; }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.85rem; }
+        .footer-bottom a { color: var(--text-muted); text-decoration: none; margin-left: 20px; transition: 0.3s; }
+        .footer-bottom a:hover { color: var(--gold); }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .nav-links { position: fixed; top: 0; right: -100%; width: 250px; height: 100vh; background: rgba(5,5,5,0.95); backdrop-filter: blur(15px); flex-direction: column; padding: 100px 40px; transition: 0.4s ease-in-out; border-left: 1px solid var(--border); }
+            .nav-links.active { right: 0; }
+            .menu-toggle { display: block; z-index: 1001; }
+            .header-right .btn-gold { display: none; }
+            .about-wrap, .booking-container { grid-template-columns: 1fr; gap: 40px; }
+            .about-images { height: 400px; }
+            .booking-img-wrapper { min-height: 300px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        
+        @media (max-width: 600px) {
+            .hero-widget { flex-direction: column; padding: 20px; border-radius: 20px; }
+            .mini-input { width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .newsletter { margin: 0 auto; }
+            .footer-bottom { flex-direction: column; gap: 15px; }
+            
+            /* Responsive tweak for slider card */
+            .review-card { width: 320px; padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header>
+        <div class="logo">Luxe Aura</div>
+        <nav class="nav-links" id="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#reviews">Reviews</a>
+        </nav>
+        <div class="header-right">
+            <a href="#booking" class="btn-gold">Book Now</a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content reveal active">
+            <span class="hero-subtitle">Premium Salon & Spa</span>
+            <h1 class="hero-title">Experience the <br> <i>Luxury</i> of Beauty</h1>
+            <p class="hero-desc">Indulge in a world of relaxation and elegance. Our expert stylists and therapists are dedicated to bringing out your radiant best.</p>
+            
+            <div class="hero-widget reveal delay-1 active">
+                <input type="text" class="mini-input" placeholder="Your Name">
+                <input type="date" class="mini-input" style="color-scheme: dark;">
+                <button class="btn-gold">Reserve Slot</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT SECTION -->
+    <section id="about">
+        <div class="about-wrap">
+            <div class="about-images reveal-left">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=800&auto=format&fit=crop" class="img-back" alt="Salon Interior">
+                <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=800&auto=format&fit=crop" class="img-front" alt="Spa Treatment">
+            </div>
+            <div class="about-text reveal-right delay-1">
+                <span class="section-subtitle">Our Philosophy</span>
+                <h2>The Art of <i>Elegance</i></h2>
+                <p>At Luxe Aura, we believe that beauty is an art form. From the moment you step through our doors, you are transported into a sanctuary of tranquility.</p>
+                <p>Our internationally trained experts use only the finest organic products to ensure your skin and hair receive the royal treatment they deserve. Reconnect with your inner peace and let your outer beauty shine.</p>
+                <a href="#services" class="btn-gold" style="margin-top: 20px;">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SERVICES SECTION -->
+    <section id="services">
+        <div class="section-header reveal">
+            <span class="section-subtitle">What We Offer</span>
+            <h2>Our Signature Services</h2>
+            <p>From advanced hair styling to rejuvenating spa treatments, discover what makes Luxe Aura exceptional.</p>
+        </div>
+        
+        <div class="service-grid">
+            <div class="service-card tilt-card reveal delay-1">
+                <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=800&auto=format&fit=crop" alt="Hair Styling">
+                <div class="service-content">
+                    <h3>Hair Artistry</h3>
+                    <p>Precision cuts, balayage, and restorative treatments.</p>
+                </div>
+            </div>
+            
+            <div class="service-card tilt-card reveal delay-2">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=800&auto=format&fit=crop" alt="Spa">
+                <div class="service-content">
+                    <h3>Spa Therapy</h3>
+                    <p>Deep tissue massage and holistic relaxation.</p>
+                </div>
+            </div>
+            
+            <div class="service-card tilt-card reveal delay-3">
+                <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=800&auto=format&fit=crop" alt="Facial">
+                <div class="service-content">
+                    <h3>Skincare & Facials</h3>
+                    <p>Advanced anti-aging and glowing skin regimens.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TESTIMONIALS SECTION -->
+    <section id="reviews">
+        <div class="section-header reveal">
+            <span class="section-subtitle">Testimonials</span>
+            <h2>Client <i>Diaries</i></h2>
+        </div>
+        
+        <div class="reviews-slider-container reveal delay-1">
+            <div class="reviews-track">
+                
+                <!-- Set 1 -->
+                <div class="review-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="review-text">"The most luxurious spa experience I've ever had. The attention to detail and the serene environment completely revitalized me."</p>
+                    <div class="client-name">Sarah Jenkins</div>
+                </div>
+                <div class="review-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="review-text">"My go-to place for hair coloring. The stylists at Luxe Aura truly understand art. I leave feeling like a queen every single time."</p>
+                    <div class="client-name">Emily Rose</div>
+                </div>
+                <div class="review-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="review-text">"Incredible facial treatments. The organic products they use have transformed my skin. Highly recommend their signature glow facial."</p>
+                    <div class="client-name">Mia Thompson</div>
+                </div>
+                <div class="review-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="review-text">"From the ambiance to the service, everything is 10/10. Booking an appointment here is the best gift you can give yourself."</p>
+                    <div class="client-name">Sophia Lauren</div>
+                </div>
+
+                <!-- Set 2 (Duplicated for Infinite Scroll) -->
+                <div class="review-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="review-text">"The most luxurious spa experience I've ever had. The attention to detail and the serene environment completely revitalized me."</p>
+                    <div class="client-name">Sarah Jenkins</div>
+                </div>
+                <div class="review-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="review-text">"My go-to place for hair coloring. The stylists at Luxe Aura truly understand art. I leave feeling like a queen every single time."</p>
+                    <div class="client-name">Emily Rose</div>
+                </div>
+                <div class="review-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="review-text">"Incredible facial treatments. The organic products they use have transformed my skin. Highly recommend their signature glow facial."</p>
+                    <div class="client-name">Mia Thompson</div>
+                </div>
+                <div class="review-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="review-text">"From the ambiance to the service, everything is 10/10. Booking an appointment here is the best gift you can give yourself."</p>
+                    <div class="client-name">Sophia Lauren</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. BOOKING FORM -->
+    <section id="booking">
+        <div class="booking-container">
+            <div class="booking-img-wrapper reveal-left">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1000&auto=format&fit=crop" alt="Salon Booking">
+            </div>
+
+            <div class="booking-form-wrap reveal-right delay-1">
+                <span class="section-subtitle">Reservations</span>
+                <h2>Secure Your <i>Session</i></h2>
+                <p>Fill out the details below and our concierge will contact you to confirm.</p>
+                
+                <form onsubmit="event.preventDefault();">
+                    <div class="input-group reveal delay-2">
+                        <input type="text" required>
+                        <label>Full Name</label>
+                        <div class="line"></div>
+                    </div>
+                    
+                    <div class="input-group reveal delay-3">
+                        <input type="email" required>
+                        <label>Email Address</label>
+                        <div class="line"></div>
+                    </div>
+                    
+                    <div class="input-group reveal delay-4">
+                        <select required style="color: var(--text-muted);">
+                            <option value="" disabled selected>Select Service</option>
+                            <option value="hair">Hair Artistry</option>
+                            <option value="spa">Spa Therapy</option>
+                            <option value="skin">Skincare & Facials</option>
+                        </select>
+                        <div class="line"></div>
+                    </div>
+                    
+                    <button class="btn-gold reveal delay-4" style="margin-top: 20px;">Submit Request <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PREMIUM FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand reveal">
+                <div class="logo" style="margin-bottom: 20px;">Luxe Aura</div>
+                <p>A premium sanctuary crafted for relaxation, inner peace, and timeless beauty.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Your email address">
+                    <button aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+            
+            <div class="reveal delay-1">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#reviews">Testimonials</a></li>
+                    <li><a href="#booking">Book Now</a></li>
+                </ul>
+            </div>
+            
+            <div class="reveal delay-2">
+                <h4>Visit Us</h4>
+                <div class="footer-contact">
+                    <p>14 Luxury Boulevard<br>Downtown District<br>New York, NY 10001</p>
+                    <p style="margin-top: 15px; color: var(--gold);">Open Tue–Sun<br>10:00 AM – 8:00 PM</p>
+                </div>
+            </div>
+            
+            <div class="reveal delay-3">
+                <h4>Connect</h4>
+                <div class="footer-contact">
+                    <p>hello@luxeaura.com<br>+1 (800) 123 4567</p>
+                </div>
+                <div class="social-icons" style="display: flex; gap: 15px; margin-top: 20px;">
+                    <a href="#" style="color: var(--text-muted); font-size: 1.2rem; transition: 0.3s;"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" style="color: var(--text-muted); font-size: 1.2rem; transition: 0.3s;"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" style="color: var(--text-muted); font-size: 1.2rem; transition: 0.3s;"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-huge reveal delay-1">LUXE AURA</div>
+        
+        <div class="footer-bottom reveal delay-2">
+            <span>&copy; 2026 Luxe Aura Salon & Spa. All rights reserved.</span>
+            <div>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR ALL ANIMATIONS -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if(navLinks.classList.contains('active')){
+                mobileMenuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
+        });
+
+        // 1. Scroll Reveal Logic
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            const animElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+            animElements.forEach(el => observer.observe(el));
+        });
+
+        // 2. 3D Tilt Effect for Service Cards
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        tiltCards.forEach(card => {
+            if (window.innerWidth > 900) {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; 
+                    const y = e.clientY - rect.top;  
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = ((y - centerY) / centerY) * -10; 
+                    const rotateY = ((x - centerX) / centerX) * 10;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                    card.style.transition = 'transform 0.5s ease';
+                });
+
+                card.addEventListener('mouseenter', () => {
+                    card.style.transition = 'none'; 
+                });
+            }
+        });
+    </script>
+</body>
+</html>

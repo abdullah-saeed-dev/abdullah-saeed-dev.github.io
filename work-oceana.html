@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oceana - Luxury Yacht Charters</title>
+    
+    <!-- Icons & Fonts -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --ocean-dark: #071527;
+            --ocean-mid: #102a4a;
+            --sand: #C19A6B;
+            --white: #ffffff;
+            --text-gray: #a0aec0;
+            --glass: rgba(7, 21, 39, 0.85);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--ocean-dark);
+            color: var(--white);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, .brand { font-family: 'Playfair Display', serif; }
+
+        /* --- NEW ANIMATION UTILITIES --- */
+        .mask-wrap { overflow: hidden; display: block; padding-bottom: 5px; }
+        
+        /* Fixed Hero Animations (No JS Required) */
+        .hero-mask-up {
+            display: block; transform: translateY(110%) skewY(5deg); opacity: 0;
+            animation: heroReveal 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+        @keyframes heroReveal { to { transform: translateY(0) skewY(0); opacity: 1; } }
+        .hero-delay-1 { animation-delay: 0.2s; }
+        .hero-delay-2 { animation-delay: 0.4s; }
+        .hero-delay-3 { animation-delay: 0.6s; }
+
+        /* Scroll Observer Animations (For below the fold) */
+        .mask-up {
+            display: block; transform: translateY(110%) skewY(3deg); opacity: 0;
+            transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1), opacity 1s;
+        }
+        .mask-up.in { transform: translateY(0) skewY(0); opacity: 1; }
+
+        .curtain-wrap { position: relative; overflow: hidden; border-radius: 15px; }
+        .curtain-wrap img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1); }
+        .curtain-wrap::after {
+            content: ''; position: absolute; inset: 0; background: var(--sand);
+            transform-origin: top; transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); z-index: 1;
+        }
+        .curtain-wrap.in img { transform: scale(1); }
+        .curtain-wrap.in::after { transform: scaleY(0); }
+
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.3s; }
+        .delay-3 { transition-delay: 0.45s; }
+
+        @keyframes kenBurns { 0% { transform: scale(1); } 100% { transform: scale(1.15); } }
+        @keyframes scrollDown { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(15px); opacity: 0; } }
+
+        /* --- MAGNETIC BUTTON --- */
+        .magnetic-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 16px 35px; background: var(--sand); color: var(--ocean-dark);
+            font-size: 0.95rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+            border-radius: 50px; text-decoration: none; border: none; cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.33, 1, 0.68, 1), background 0.3s;
+            will-change: transform; box-shadow: 0 10px 20px rgba(193, 154, 107, 0.2);
+        }
+        .magnetic-btn:hover { background: var(--white); color: var(--ocean-dark); }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 25px 5%; display: flex; justify-content: space-between; align-items: center;
+            background: transparent; transition: background 0.4s, padding 0.4s;
+        }
+        header.scrolled { background: var(--glass); backdrop-filter: blur(15px); padding: 15px 5%; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .brand { font-size: 2.2rem; font-style: italic; font-weight: 600; color: var(--white); }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; position: relative; font-weight: 600; transition: 0.3s;}
+        .nav-links a:hover { color: var(--sand); }
+
+        /* --- HERO SECTION --- */
+        #hero { height: 100vh; position: relative; display: flex; align-items: center; padding: 0 5%; overflow: hidden; }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+            background: url('https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+            animation: kenBurns 20s ease-in-out infinite alternate;
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: linear-gradient(to right, rgba(7, 21, 39, 0.95) 0%, rgba(7, 21, 39, 0.5) 50%, rgba(7, 21, 39, 0.2) 100%);
+        }
+        
+        .hero-content { max-width: 800px; z-index: 1; }
+        .hero-label { font-size: 1rem; color: var(--sand); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; display: block; border-left: 2px solid var(--sand); padding-left: 15px; }
+        .hero-title { font-size: clamp(3.5rem, 6vw, 6rem); line-height: 1.1; margin-bottom: 30px; font-weight: 400; color: var(--white); }
+        .hero-title i { color: var(--sand); }
+
+        .scroll-indicator {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--white);
+            font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7;
+        }
+        .scroll-indicator .mouse { width: 25px; height: 40px; border: 2px solid var(--white); border-radius: 15px; display: flex; justify-content: center; padding-top: 5px; }
+        .scroll-indicator .wheel { width: 4px; height: 8px; background: var(--sand); border-radius: 2px; animation: scrollDown 2s infinite; }
+
+        /* --- REDESIGNED 2ND SECTION (Overlapping Luxury Layout) --- */
+        #experience {
+            padding: 150px 5%;
+            background: var(--ocean-dark);
+            position: relative;
+        }
+        .experience-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .experience-img {
+            width: 60%;
+            height: 650px;
+            border-radius: 20px;
+            z-index: 1;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        .experience-content {
+            width: 50%;
+            background: var(--ocean-mid);
+            padding: 80px 60px;
+            border-radius: 20px;
+            position: absolute;
+            right: 0;
+            z-index: 2;
+            box-shadow: -20px 20px 60px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .exp-label { color: var(--sand); font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; display: block; }
+        .experience-content h2 { font-size: 3.5rem; margin-bottom: 25px; line-height: 1.1; color: var(--white); }
+        .experience-content h2 i { color: var(--sand); }
+        .experience-content p { font-size: 1.05rem; line-height: 1.8; color: var(--text-gray); margin-bottom: 35px; }
+
+        /* --- AMENITIES SECTION --- */
+        #amenities { padding: 100px 5%; background: var(--ocean-mid); position: relative; overflow: hidden; }
+        .amenities-header { text-align: center; margin-bottom: 60px; }
+        .amenities-header h2 { font-size: 3.5rem; color: var(--white); }
+        .amenities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .amenity-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);
+            padding: 40px 20px; border-radius: 20px; text-align: center; backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+        .amenity-card:hover { transform: translateY(-10px); background: rgba(193, 154, 107, 0.1); border-color: var(--sand); }
+        .amenity-icon { font-size: 2.5rem; color: var(--sand); margin-bottom: 20px; }
+        .amenity-card h3 { font-size: 1.3rem; margin-bottom: 15px; color: var(--white); }
+        .amenity-card p { font-size: 0.9rem; color: var(--text-gray); line-height: 1.6; }
+
+        /* --- STICKY FLEET SECTION --- */
+        #fleet { padding: 150px 5%; background: var(--ocean-dark); }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-size: 4rem; margin-bottom: 15px; color: var(--white); }
+        
+        .stack-container { display: flex; flex-direction: column; gap: 40px; position: relative; padding-bottom: 50px; max-width: 1200px; margin: 0 auto; }
+        
+        .stack-card {
+            position: sticky; height: 500px; width: 100%; border-radius: 20px;
+            display: flex; overflow: hidden; background: var(--ocean-mid);
+            box-shadow: 0 -20px 40px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.05);
+        }
+        .card-1 { top: 120px; }
+        .card-2 { top: 150px; }
+        .card-3 { top: 180px; }
+
+        .card-img-wrap { width: 55%; height: 100%; position: relative; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .card-info { width: 45%; padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+        .card-info h3 { font-size: 2.5rem; margin-bottom: 15px; color: var(--sand); }
+        .card-specs { display: flex; gap: 15px; margin-bottom: 30px; font-size: 0.85rem; color: var(--white); flex-wrap: wrap; }
+        .card-specs span { padding: 8px 15px; border: 1px solid rgba(193, 154, 107, 0.5); border-radius: 30px; background: rgba(0,0,0,0.2); }
+
+        /* --- BOOKING FORM SECTION --- */
+        #booking { padding: 150px 5%; background: var(--ocean-mid); display: flex; justify-content: center; }
+        .booking-box { width: 100%; max-width: 1200px; display: grid; grid-template-columns: 1fr 1.2fr; background: var(--ocean-dark); border-radius: 30px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        
+        .booking-visual { height: 100%; min-height: 500px; position: relative; }
+        .booking-visual img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .booking-form { padding: 80px 60px; }
+        .booking-form h2 { font-size: 3rem; margin-bottom: 40px; color: var(--white); }
+        
+        .form-row { position: relative; margin-bottom: 40px; }
+        .form-row input, .form-row select { width: 100%; padding: 15px 0; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.2); color: var(--white); font-size: 1.1rem; outline: none; font-family: 'Lato', sans-serif; }
+        .form-row label { position: absolute; top: 15px; left: 0; color: var(--text-gray); transition: 0.3s ease; pointer-events: none; }
+        .form-row input:focus ~ label, .form-row input:valid ~ label { top: -12px; font-size: 0.8rem; color: var(--sand); }
+        
+        .form-row .wave-line { position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--sand), transparent); transform: scaleX(0); transition: transform 0.5s ease; }
+        .form-row input:focus ~ .wave-line, .form-row select:focus ~ .wave-line { transform: scaleX(1); }
+
+        /* --- FOOTER --- */
+        footer { padding: 100px 5% 40px; background: #030a13; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; max-width: 1200px; margin: 0 auto 60px; }
+        .footer-text { color: var(--text-gray); line-height: 1.8; margin-top: 20px; max-width: 300px; }
+        .footer-title { font-size: 1.2rem; color: var(--white); margin-bottom: 25px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--text-gray); text-decoration: none; transition: 0.3s; position: relative; }
+        .footer-links a:hover { color: var(--sand); padding-left: 8px; }
+        .newsletter-box { display: flex; border-bottom: 1px solid var(--text-gray); padding-bottom: 10px; margin-top: 20px;}
+        .newsletter-box input { flex: 1; background: transparent; border: none; outline: none; color: var(--white); }
+        .newsletter-box button { background: none; border: none; color: var(--sand); font-size: 1.2rem; cursor: pointer; }
+
+        @media (max-width: 1024px) {
+            .experience-container { flex-direction: column; }
+            .experience-img { width: 100%; height: 450px; }
+            .experience-content { width: 90%; position: relative; margin-top: -100px; padding: 50px 40px; }
+            
+            .amenities-grid { grid-template-columns: 1fr 1fr; }
+            .stack-card { flex-direction: column; height: auto; }
+            .card-img-wrap { width: 100%; height: 300px; }
+            .card-info { width: 100%; padding: 40px; }
+            .booking-box { grid-template-columns: 1fr; }
+            .booking-visual { height: 250px; min-height: 250px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 3rem; }
+            .amenities-grid { grid-template-columns: 1fr; }
+            .experience-content h2 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header id="header">
+        <div class="brand">Oceana</div>
+        <nav class="nav-links">
+            <a href="#hero">Discover</a>
+            <a href="#experience">Experience</a>
+            <a href="#fleet">The Fleet</a>
+            <a href="#booking">Charter</a>
+        </nav>
+        <a href="#booking" class="magnetic-btn" style="padding: 12px 25px; font-size: 0.85rem;">Reserve</a>
+    </header>
+
+    <!-- 2. HERO SECTION (Fixed Animations - Loads Immediately) -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="mask-wrap"><span class="hero-label hero-mask-up">| Exclusive Charters</span></div>
+            <div class="mask-wrap"><h1 class="hero-title hero-mask-up hero-delay-1">Set Sail in <br> <i>Absolute</i> Luxury</h1></div>
+            <div class="mask-wrap">
+                <a href="#fleet" class="magnetic-btn hero-mask-up hero-delay-2" style="margin-top: 20px;">Explore Voyages</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse"><div class="wheel"></div></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- 3. REDESIGNED 2ND SECTION (Overlapping Luxury Layout) -->
+    <section id="experience">
+        <div class="experience-container">
+            <div class="experience-img curtain-wrap">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1000&auto=format&fit=crop" alt="Yacht Deck">
+            </div>
+            <div class="experience-content">
+                <div class="mask-wrap"><span class="exp-label mask-up">The Oceana Standard</span></div>
+                <div class="mask-wrap"><h2 class="mask-up delay-1">Refined <i>Elegance</i> on the Open Sea.</h2></div>
+                <div class="mask-wrap"><p class="mask-up delay-2">Discover a world where every detail is meticulously curated. From panoramic ocean views to bespoke interiors, our fleet redefines the meaning of luxury travel.</p></div>
+                <div class="mask-wrap"><p class="mask-up delay-3">Whether you seek a tranquil Mediterranean retreat or a vibrant Caribbean adventure, our dedicated crew ensures your journey is crafted to absolute perfection.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. AMENITIES SECTION -->
+    <section id="amenities">
+        <div class="amenities-header">
+            <div class="mask-wrap"><h2 class="mask-up">Unrivaled Amenities</h2></div>
+        </div>
+        <div class="amenities-grid">
+            <div class="amenity-card mask-up">
+                <i class="fa-solid fa-martini-glass-citrus amenity-icon"></i>
+                <h3>Private Chef</h3>
+                <p>Michelin-star culinary experiences crafted specifically to your taste.</p>
+            </div>
+            <div class="amenity-card mask-up delay-1">
+                <i class="fa-solid fa-water-ladder amenity-icon"></i>
+                <p>Water Toys</p>
+                <p>Jet skis, snorkeling gear, and tender boats for endless ocean fun.</p>
+            </div>
+            <div class="amenity-card mask-up delay-2">
+                <i class="fa-solid fa-spa amenity-icon"></i>
+                <h3>Onboard Spa</h3>
+                <p>Relax with professional massage therapists and sauna facilities.</p>
+            </div>
+            <div class="amenity-card mask-up delay-3">
+                <i class="fa-solid fa-wifi amenity-icon"></i>
+                <h3>Starlink Wi-Fi</h3>
+                <p>Stay connected anywhere in the world with high-speed satellite internet.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. THE FLEET (Sticky Stacking Cards) -->
+    <section id="fleet">
+        <div class="section-header">
+            <div class="mask-wrap"><h2 class="mask-up">Our Masterpieces</h2></div>
+            <div class="mask-wrap"><p class="mask-up delay-1" style="color: var(--text-gray);">Select your vessel for the ultimate voyage.</p></div>
+        </div>
+
+        <div class="stack-container">
+            <!-- Card 1 -->
+            <div class="stack-card card-1">
+                <div class="card-img-wrap curtain-wrap">
+                    <img src="https://images.unsplash.com/photo-1605281317010-fe5ffe798166?q=80&w=1000&auto=format&fit=crop" alt="Yacht 1">
+                </div>
+                <div class="card-info">
+                    <h3>The Sapphire</h3>
+                    <div class="card-specs"><span>120 ft</span><span>12 Guests</span><span>6 Cabins</span></div>
+                    <p style="color: var(--text-gray); line-height: 1.6; margin-bottom: 30px;">A sleek, high-performance motor yacht featuring a jacuzzi on the sun deck, a full bar, and panoramic ocean views from the master suite.</p>
+                    <a href="#booking" class="magnetic-btn" style="align-self: flex-start; background: transparent; border: 1px solid var(--sand); color: var(--sand);">Charter Sapphire</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="stack-card card-2">
+                <div class="card-img-wrap curtain-wrap">
+                    <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?q=80&w=1000&auto=format&fit=crop" alt="Yacht 2">
+                </div>
+                <div class="card-info">
+                    <h3>Aurelia</h3>
+                    <div class="card-specs"><span>155 ft</span><span>16 Guests</span><span>8 Cabins</span></div>
+                    <p style="color: var(--text-gray); line-height: 1.6; margin-bottom: 30px;">The epitome of elegance. Aurelia boasts a beach club, an onboard cinema, and a Michelin-starred private chef to cater to your culinary desires.</p>
+                    <a href="#booking" class="magnetic-btn" style="align-self: flex-start; background: transparent; border: 1px solid var(--sand); color: var(--sand);">Charter Aurelia</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="stack-card card-3">
+                <div class="card-img-wrap curtain-wrap">
+                    <img src="https://images.unsplash.com/photo-1522336531336-db1824a71383?q=80&w=1000&auto=format&fit=crop" alt="Yacht 3">
+                </div>
+                <div class="card-info">
+                    <h3>Nautilus Explorer</h3>
+                    <div class="card-specs"><span>200 ft</span><span>24 Guests</span><span>12 Cabins</span></div>
+                    <p style="color: var(--text-gray); line-height: 1.6; margin-bottom: 30px;">For those who demand the grandiose. Equipped with a helipad, submarine bay, and infinite deck space for legendary oceanic events.</p>
+                    <a href="#booking" class="magnetic-btn" style="align-self: flex-start; background: transparent; border: 1px solid var(--sand); color: var(--sand);">Charter Nautilus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. BOOKING FORM -->
+    <section id="booking">
+        <div class="booking-box">
+            <div class="booking-visual curtain-wrap">
+                <img src="https://images.unsplash.com/photo-1495908333438-518296245903?q=80&w=1000&auto=format&fit=crop" alt="Ocean Sunset">
+            </div>
+            
+            <div class="booking-form">
+                <div class="mask-wrap"><h2 class="mask-up">Reserve Your <i>Voyage</i></h2></div>
+                <form onsubmit="event.preventDefault();">
+                    <div class="mask-wrap">
+                        <div class="form-row mask-up delay-1">
+                            <input type="text" required>
+                            <label>Primary Guest Name</label>
+                            <div class="wave-line"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mask-wrap">
+                        <div class="form-row mask-up delay-2">
+                            <input type="email" required>
+                            <label>Contact Email</label>
+                            <div class="wave-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="mask-wrap">
+                        <div class="form-row mask-up delay-3">
+                            <select required style="color: var(--text-gray);">
+                                <option value="" disabled selected>Select Vessel</option>
+                                <option value="sapphire">The Sapphire (120 ft)</option>
+                                <option value="aurelia">Aurelia (155 ft)</option>
+                                <option value="nautilus">Nautilus Explorer (200 ft)</option>
+                            </select>
+                            <div class="wave-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="mask-wrap">
+                        <button class="magnetic-btn mask-up delay-3" style="width: 100%; border-radius: 10px; margin-top: 20px;">Request Charter Quote</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="brand">Oceana</div>
+                <p class="footer-text">Redefining luxury travel across the seven seas. Embark on a journey tailored exclusively for you.</p>
+            </div>
+            <div>
+                <h3 class="footer-title">Destinations</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Mediterranean</a></li>
+                    <li><a href="#">Caribbean Islands</a></li>
+                    <li><a href="#">French Riviera</a></li>
+                    <li><a href="#">Amalfi Coast</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Company</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Our Fleet</a></li>
+                    <li><a href="#">Crew Profiles</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Newsletter</h3>
+                <p class="footer-text" style="font-size: 0.9rem;">Join our private list for exclusive seasonal charter offers.</p>
+                <div class="newsletter-box">
+                    <input type="email" placeholder="Email Address">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; color: var(--text-gray); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; font-size: 0.8rem;">
+            &copy; 2026 Oceana Charters. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- --- JAVASCRIPT ANIMATIONS --- -->
+    <script>
+        // 1. Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if(window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // 2. Intersection Observer for Scroll Reveals
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with .mask-up and .curtain-wrap EXCEPT hero elements
+            const animElements = document.querySelectorAll('.mask-up:not(.hero-mask-up), .curtain-wrap');
+            animElements.forEach(el => observer.observe(el));
+        });
+
+        // 3. Magnetic Button Hover Logic
+        const magnets = document.querySelectorAll('.magnetic-btn');
+        magnets.forEach(btn => {
+            if(window.innerWidth > 900) {
+                btn.addEventListener('mousemove', function(e) {
+                    const position = btn.getBoundingClientRect();
+                    const x = e.clientX - position.left - position.width / 2;
+                    const y = e.clientY - position.top - position.height / 2;
+                    btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    btn.style.transform = `translate(0px, 0px)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

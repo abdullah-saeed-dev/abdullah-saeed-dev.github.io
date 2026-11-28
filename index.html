@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Abdullah Saeed — Software Developer (WordPress, Full-Stack, Flutter, AI)</title>
+<meta name="description" content="Portfolio of Muhammad Abdullah Saeed, a software developer from Pakistan with 3+ years of experience in WordPress, custom plugins, full-stack web apps, Flutter and AI-assisted development. Open to remote roles.">
+<meta name="keywords" content="Muhammad Abdullah Saeed, WordPress developer, Elementor, WooCommerce, plugin developer, Flutter developer, full-stack developer, remote developer Pakistan, Claude, AI-assisted development">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Abdullah Saeed — Software Developer">
+<meta property="og:description" content="WordPress, custom plugins, full-stack web apps, Flutter and AI-assisted development. Open to remote roles.">
+<meta property="og:image" content="abdullah-og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="abdullah-logo-icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Muhammad Abdullah Saeed","jobTitle":"Software Developer","address":{"@type":"PostalAddress","addressLocality":"Chishtian","addressRegion":"Punjab","addressCountry":"PK"},"email":"mailto:abdullahsaeed9584@gmail.com","worksFor":{"@type":"Organization","name":"NowDigiverse","url":"https://nowdigiverse.com"},"sameAs":["https://github.com/abdullah-saeed-dev","https://www.linkedin.com/in/muhammad-abdullah-saeed-9a0755323/"],"knowsAbout":["WordPress","Elementor","WooCommerce","PHP","Flutter","Dart","Python","FastAPI","PostgreSQL","Claude","AI-assisted development"]}
+</script>
+<style>
+:root{--bg:#050505;--card:#0d0f12;--card2:#111418;--text:#f5f5f5;--muted:#9198a1;--accent:#CCFF00;--line:rgba(255,255,255,.08);--display:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;--script:'Alex Brush',cursive;--max:1280px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 5%}
+section{padding:110px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--accent);font-family:var(--display);font-weight:600;font-size:.92rem;letter-spacing:.06em;margin-bottom:18px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
+.sec-title{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:700;letter-spacing:-.02em}
+.sec-title em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--accent);font-size:1.15em;letter-spacing:0}
+.lead{color:var(--muted);max-width:620px;margin:18px 0 0;font-size:1.05rem}
+/* buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-family:var(--display);font-weight:600;font-size:.98rem;background:var(--accent);color:#050505;border:1px solid var(--accent);z-index:0;transition:color .35s}
+.btn::after{content:"";position:absolute;left:-10%;right:-10%;top:100%;height:220%;background:#fff;border-radius:40%;z-index:-1;transition:top .55s cubic-bezier(.2,.8,.2,1)}
+.btn:hover::after{top:-60%}
+.btn.ghost{background:transparent;color:var(--text);border-color:rgba(255,255,255,.25)}
+.btn.ghost:hover{color:#050505}
+/* header */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.site-header.scrolled{background:rgba(5,5,5,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:82px}
+.logo img{height:38px;width:auto}
+.nav-links{display:flex;gap:34px;font-size:.95rem;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{padding:11px 22px;font-size:.9rem}
+.burger{display:none;background:none;border:0;color:var(--text);width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:transform .3s,opacity .3s}
+.mobile-menu{position:fixed;inset:0;background:#050505;z-index:60;display:flex;flex-direction:column;justify-content:center;padding:0 10%;gap:22px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mobile-menu.open{transform:none}
+.mobile-menu a{font-family:var(--display);font-size:2.2rem;font-weight:600}
+.mobile-close{position:absolute;top:22px;right:6%;background:none;border:0;color:var(--text);font-size:2rem;cursor:pointer}
+/* hero */
+.hero{position:relative;min-height:100vh;padding:120px 0 40px;display:flex;align-items:flex-end;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 40%,rgba(204,255,0,.10),transparent 70%)}
+.dots{position:absolute;width:140px;height:140px;background-image:radial-gradient(rgba(255,255,255,.22) 1.5px,transparent 1.5px);background-size:18px 18px;opacity:.6}
+.dots.tr{top:120px;right:5%}.dots.bl{bottom:80px;left:5%}
+.hero-inner{position:relative;width:100%;text-align:center}
+.hero-script{font-family:var(--script);color:var(--accent);font-size:clamp(3rem,8vw,6.5rem);line-height:1;position:relative;z-index:3;margin-bottom:-.25em}
+.hero-title{font-size:clamp(3.2rem,16vw,15rem);font-weight:700;letter-spacing:-.04em;line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55);position:relative;z-index:1}
+.hero-person{position:relative;z-index:2;width:min(440px,72vw);margin:-11vw auto 0}
+.hero-person img{width:100%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.hero-person::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,var(--bg))}
+.hero-meta{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:-90px;text-align:left}
+.hero-meta h1{font-size:clamp(1.15rem,1.8vw,1.5rem);font-weight:600}
+.hero-meta p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.hero-meta .right{text-align:right}
+.hero-meta .right a{color:var(--accent)}
+.hero-actions{display:flex;gap:14px;justify-content:center;margin-top:34px;position:relative;z-index:3;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:60px;animation:scroll 38s linear infinite}
+.marquee span{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4vw,3.4rem);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.4)}
+.marquee span:nth-child(3n){color:var(--accent);-webkit-text-stroke:0}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.stat b{display:block;font-family:var(--display);font-size:2.6rem;color:var(--accent);line-height:1}
+.stat span{color:var(--muted);font-size:.93rem}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
+.about-grid p{color:#c9ced5;margin:0 0 16px}
+.about-list li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:#c9ced5}
+.about-list li::before{content:"✓";color:var(--accent);font-weight:700}
+/* process */
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;transition:transform .35s,border-color .35s,background .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(204,255,0,.35);background:var(--card2)}
+.p-num{font-family:var(--display);font-size:3.2rem;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(204,255,0,.7);line-height:1}
+.card h3{font-size:1.35rem;margin:22px 0 10px}
+.card p{color:var(--muted);margin:0}
+/* services */
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.sv{position:relative;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.sv-img{aspect-ratio:16/10;overflow:hidden}
+.sv-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.sv:hover .sv-img img{transform:scale(1.06)}
+.sv-body{padding:26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sv-tag{font-size:.8rem;color:var(--accent);font-family:var(--display);letter-spacing:.04em}
+.sv h3{font-size:1.3rem}
+.sv p{color:var(--muted);margin:0;font-size:.95rem;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{font-size:.78rem;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:#c9ced5}
+.sv-link{margin-top:10px;font-family:var(--display);font-weight:600;font-size:.92rem;color:var(--accent)}
+/* work */
+.work-list{margin-top:56px;border-top:1px solid var(--line)}
+.work-item{display:grid;grid-template-columns:70px 1.1fr 1fr 180px;gap:30px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);position:relative}
+.work-num{font-family:var(--display);color:var(--muted)}
+.work-item h3{font-size:clamp(1.6rem,3vw,2.4rem)}
+.work-item .cat{color:var(--accent);font-size:.85rem;font-family:var(--display)}
+.work-item p{color:var(--muted);margin:0 0 10px;font-size:.95rem}
+.work-thumb{border-radius:16px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
+.work-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work-item:hover .work-thumb img{transform:scale(1.06)}
+.work-cta{justify-self:end}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.products .card h3{margin-top:12px}
+.products .card a{display:inline-block;margin-top:14px;color:var(--accent);font-family:var(--display);font-weight:600;font-size:.92rem}
+.pill{display:inline-block;font-size:.75rem;padding:4px 10px;border-radius:999px;background:rgba(204,255,0,.12);color:var(--accent)}
+/* tabs */
+.tabs{margin-top:50px}
+.tab-btns{display:flex;flex-wrap:wrap;gap:10px}
+.tab-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:11px 20px;font-family:var(--display);font-weight:600;font-size:.93rem;cursor:pointer;transition:all .25s}
+.tab-btn[aria-selected="true"]{background:var(--accent);color:#050505;border-color:var(--accent)}
+.tab-panel{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.tab-panel[hidden]{display:none}
+.tab-panel h3{font-size:1.8rem;margin-bottom:14px}
+.tab-panel p{color:var(--muted);margin:0}
+.tab-panel ul li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.tab-panel ul li::before{content:"◆";color:var(--accent);font-size:.75rem;line-height:1.9}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;font-family:var(--display);font-weight:600;font-size:1.12rem;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.5rem;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:14px 0 0}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;margin-top:20px}
+.c-item{display:flex;flex-direction:column;padding:20px 0;border-bottom:1px solid var(--line)}
+.c-item small{color:var(--muted)}
+.c-item a,.c-item span{font-family:var(--display);font-weight:600;font-size:1.15rem}
+.c-item a:hover{color:var(--accent)}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted)}
+input,select,textarea{background:#08090b;border:1px solid var(--line);border-radius:14px;color:var(--text);padding:14px 16px;font:inherit;font-size:.95rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.has-error input,.has-error textarea{border-color:#ff5a5a}
+.form-status{grid-column:1/-1;color:var(--muted);font-size:.9rem;min-height:1.4em;margin:0}
+/* footer */
+footer{border-top:1px solid var(--line);padding:80px 0 40px;overflow:hidden}
+.footer-word{font-family:var(--display);font-weight:700;font-size:clamp(4rem,15vw,13rem);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.25);white-space:nowrap;text-align:center}
+.footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-top:50px;color:var(--muted);font-size:.92rem}
+.footer-row a:hover{color:var(--accent)}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:1100px){.sv-grid,.products{grid-template-columns:repeat(2,1fr)}.work-item{grid-template-columns:50px 1fr 1fr}.work-cta{grid-column:2/-1;justify-self:start}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.nav-links,.nav-cta{display:none}.burger{display:block}.about-grid,.faq-grid,.contact-grid,.tab-panel{grid-template-columns:1fr}.process{grid-template-columns:1fr}section{padding:80px 0}.hero-meta{margin-top:-40px}}
+@media (max-width:640px){.sv-grid,.products{grid-template-columns:1fr}.work-item{grid-template-columns:1fr;gap:14px}.work-num{display:none}.work-cta{grid-column:auto}.hero-meta{flex-direction:column;align-items:flex-start;margin-top:-20px}.hero-meta .right{text-align:left}form{grid-template-columns:1fr;padding:24px}.tab-panel{padding:26px}.stats{grid-template-columns:1fr 1fr}.stat{padding:20px}.stat b{font-size:2rem}.hero-person{margin-top:-12vw}.hero-title{font-size:15.5vw;-webkit-text-stroke-width:1px}}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="Home"><img src="abdullah-logo-premium.webp" alt="Abdullah logo" width="1042" height="324"></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#expertise">Skills</a><a href="Abdullah_Saeed_CV.pdf" target="_blank" rel="noopener">Resume</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn nav-cta" href="#contact">Hire me</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="mobile-close" aria-label="Close menu">×</button>
+  <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#expertise">Skills</a><a href="Abdullah_Saeed_CV.pdf" target="_blank" rel="noopener">Resume</a><a href="#contact">Contact</a>
+</div>
+
+<main>
+<section class="hero" id="home">
+  <div class="dots tr"></div><div class="dots bl"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-script">Creative</div>
+    <div class="hero-title" aria-hidden="true">PORTFOLIO</div>
+    <div class="hero-person"><img src="muhammad-abdullah-saeed-web-developer.webp" alt="Muhammad Abdullah Saeed, software developer" width="733" height="766" fetchpriority="high"></div>
+    <div class="hero-meta">
+      <div><h1>Muhammad Abdullah Saeed — Software Developer</h1><p>Chishtian, Punjab, Pakistan · 3+ years experience</p></div>
+      <div class="right"><span class="badge"><i></i>Open to remote roles</span><p>Developer at <a href="https://nowdigiverse.com" target="_blank" rel="noopener">NowDigiverse</a></p></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn" href="#work">View my work</a>
+      <a class="btn ghost" href="Abdullah_Saeed_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>WORDPRESS</span><span>ELEMENTOR</span><span>WOOCOMMERCE</span><span>PHP</span><span>FLUTTER</span><span>DART</span><span>PYTHON</span><span>FASTAPI</span><span>POSTGRESQL</span><span>CLAUDE AI</span><span>GSAP</span><span>THREE.JS</span>
+  <span>WORDPRESS</span><span>ELEMENTOR</span><span>WOOCOMMERCE</span><span>PHP</span><span>FLUTTER</span><span>DART</span><span>PYTHON</span><span>FASTAPI</span><span>POSTGRESQL</span><span>CLAUDE AI</span><span>GSAP</span><span>THREE.JS</span>
+</div></div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="eyebrow">About me</span>
+        <h2 class="sec-title">I build complete <em>products</em>, end to end.</h2>
+      </div>
+      <div class="reveal">
+        <p>I'm a software developer with 3+ years of experience shipping WordPress websites with custom plugins and themes, full-stack web applications, and cross-platform Flutter apps for mobile and desktop.</p>
+        <p>At NowDigiverse I co-develop Super Ledger, an ERP system now running at 3 client businesses, and build websites for the company's clients. I work AI-first: Claude is part of my daily workflow for coding, debugging, testing and automation.</p>
+        <ul class="about-list">
+          <li>BS Information Technology — Islamia University, Bahawalnagar (2025)</li>
+          <li>Comfortable with US, UK, EU and Gulf working hours</li>
+          <li>Looking for a long-term remote role or contract</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>3+</b><span>years building software</span></div>
+      <div class="stat reveal"><b>3</b><span>businesses run on Super Ledger</span></div>
+      <div class="stat reveal"><b>5</b><span>live demo websites below</span></div>
+      <div class="stat reveal"><b>6</b><span>services, web to mobile to AI</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">Process</span>
+    <h2 class="sec-title reveal">How I <em>build</em>.</h2>
+    <div class="process">
+      <div class="card reveal"><div class="p-num">01</div><h3>Architecture planning</h3><p>Analysing requirements, mapping database schemas and defining routes before a single line of code is written.</p></div>
+      <div class="card reveal"><div class="p-num">02</div><h3>Development &amp; engineering</h3><p>Building scalable backends and interactive frontends with modern tools like Tailwind, GSAP and custom APIs.</p></div>
+      <div class="card reveal"><div class="p-num">03</div><h3>QA &amp; deployment</h3><p>Local and staging tests, caching and performance tuning, and cross-device checks before anything goes live.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">Services</span>
+    <h2 class="sec-title reveal">What I can <em>build</em> for you.</h2>
+    <p class="lead reveal">From a fast business website to a custom plugin, a dashboard or a mobile app.</p>
+    <div class="sv-grid">
+      <article class="sv reveal"><div class="sv-img"><img loading="lazy" src="wordpress-website-development-workspace.webp" alt="WordPress website development workspace"></div><div class="sv-body"><span class="sv-tag">01 / WordPress</span><h3>WordPress website development</h3><p>Fast, SEO-ready business websites built with WordPress and Elementor: custom design, mobile-first and easy to edit.</p><div class="chips"><span>WordPress</span><span>Elementor</span><span>SEO-ready</span></div><a class="sv-link" href="#contact" data-service="WordPress website">Discuss a project</a></div></article>
+      <article class="sv reveal"><div class="sv-img"><img loading="lazy" src="woocommerce-store-development.webp" alt="WooCommerce store development"></div><div class="sv-body"><span class="sv-tag">02 / WooCommerce</span><h3>WooCommerce development</h3><p>Online stores with product pages, cart, checkout and payments, including JazzCash, Easypaisa and Stripe.</p><div class="chips"><span>WooCommerce</span><span>JazzCash</span><span>Stripe</span></div><a class="sv-link" href="#contact" data-service="WooCommerce store">Discuss a project</a></div></article>
+      <article class="sv reveal"><div class="sv-img"><img loading="lazy" src="wordpress-plugin-development-hero.webp" alt="WordPress plugin development"></div><div class="sv-body"><span class="sv-tag">03 / Plugins</span><h3>WordPress plugin development</h3><p>Custom PHP plugins, WooCommerce extensions and API integrations, built to WordPress coding standards.</p><div class="chips"><span>PHP 8</span><span>WooCommerce</span><span>REST API</span></div><a class="sv-link" href="#contact" data-service="WordPress plugin">Discuss a project</a></div></article>
+      <article class="sv reveal"><div class="sv-img"><img loading="lazy" src="flutter-app-development-hero.webp" alt="Flutter app development"></div><div class="sv-body"><span class="sv-tag">04 / Apps</span><h3>Flutter app development</h3><p>Cross-platform apps for Android, iOS and desktop from one Dart codebase, with API backends and offline sync.</p><div class="chips"><span>Flutter</span><span>Dart</span><span>Riverpod</span></div><a class="sv-link" href="#contact" data-service="Flutter app">Discuss a project</a></div></article>
+      <article class="sv reveal"><div class="sv-img"><img loading="lazy" src="saas-dashboard-development-analytics.webp" alt="SaaS dashboard development"></div><div class="sv-body"><span class="sv-tag">05 / SaaS</span><h3>SaaS dashboards &amp; ERP</h3><p>Admin panels, analytics dashboards and business systems with user roles and API integrations.</p><div class="chips"><span>FastAPI</span><span>PostgreSQL</span><span>Dashboards</span></div><a class="sv-link" href="#contact" data-service="SaaS dashboard">Discuss a project</a></div></article>
+      <article class="sv reveal"><div class="sv-img"><img loading="lazy" src="wordpress-speed-optimization-performance-graph.webp" alt="WordPress speed optimization"></div><div class="sv-body"><span class="sv-tag">06 / Speed</span><h3>Speed optimization &amp; AI automation</h3><p>Faster WordPress sites with better Core Web Vitals, and AI workflows built with Claude that remove repeat work.</p><div class="chips"><span>Core Web Vitals</span><span>Caching</span><span>Claude</span></div><a class="sv-link" href="#contact" data-service="Speed / AI automation">Discuss a project</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">Portfolio</span>
+    <h2 class="sec-title reveal">Selected <em>work</em>.</h2>
+    <p class="lead reveal">Fully responsive, animation-rich websites for different niches. Click a project to open the live demo.</p>
+    <div class="work-list">
+      <a class="work-item reveal" href="work-luxe-aura.html" target="_blank" rel="noopener"><span class="work-num">01</span><div><span class="cat">Salon &amp; spa booking</span><h3>Luxe Aura</h3></div><div><p>A gold-on-black luxury salon with a Ken Burns hero, floating-label booking form and 3D-tilt service cards.</p><div class="chips"><span>Booking form</span><span>3D tilt</span></div></div><div class="work-thumb work-cta"><img loading="lazy" src="work-luxe-aura.webp" alt="Luxe Aura salon website"></div></a>
+      <a class="work-item reveal" href="work-aura-store.html" target="_blank" rel="noopener"><span class="work-num">02</span><div><span class="cat">E-commerce store</span><h3>Aura Store</h3></div><div><p>A bold lifestyle storefront with product page, gallery, side cart and checkout, plus scroll-stacked banners.</p><div class="chips"><span>Product page</span><span>Side cart</span></div></div><div class="work-thumb work-cta"><img loading="lazy" src="work-aura-store.webp" alt="Aura e-commerce store"></div></a>
+      <a class="work-item reveal" href="work-oceana.html" target="_blank" rel="noopener"><span class="work-num">03</span><div><span class="cat">Yacht charter booking</span><h3>Oceana</h3></div><div><p>Luxury yacht charters with masked text reveals, image wipes and a sticky stacking fleet section.</p><div class="chips"><span>Mask reveals</span><span>Sticky fleet</span></div></div><div class="work-thumb work-cta"><img loading="lazy" src="work-oceana.webp" alt="Oceana yacht charter website"></div></a>
+      <a class="work-item reveal" href="work-mmterserah.html" target="_blank" rel="noopener"><span class="work-num">04</span><div><span class="cat">Restaurant &amp; dining</span><h3>Mmterserah</h3></div><div><p>A warm dining brand with animated CSS-art plating and a scroll-driven horizontal gallery.</p><div class="chips"><span>CSS art</span><span>Horizontal scroll</span></div></div><div class="work-thumb work-cta"><img loading="lazy" src="work-mmterserah.webp" alt="Mmterserah restaurant website"></div></a>
+      <a class="work-item reveal" href="work-chronos.html" target="_blank" rel="noopener"><span class="work-num">05</span><div><span class="cat">Luxury watches</span><h3>Chronos</h3></div><div><p>A luxury watch brand with glassmorphism, parallax typography and gold sweeps.</p><div class="chips"><span>Glassmorphism</span><span>Parallax</span></div></div><div class="work-thumb work-cta"><img loading="lazy" src="work-chronos.webp" alt="Chronos luxury watches website"></div></a>
+    </div>
+
+    <h3 class="reveal" style="font-size:1.6rem;margin-top:80px">Products &amp; tools I've built</h3>
+    <div class="products">
+      <div class="card reveal"><span class="pill">ERP · In production</span><h3>Super Ledger</h3><p>Business management software for distributors, with a desktop and a mobile app, used day to day by 3 businesses.</p><p style="margin-top:10px;font-size:.85rem">Flutter · Dart · PostgreSQL</p></div>
+      <div class="card reveal"><span class="pill">AI agent skill</span><h3>Thumbnail Designer for Claude</h3><p>Designs, renders, critiques and batch-produces thumbnails, logos, print and motion graphics, and checks each result before shipping.</p><a href="https://github.com/abdullah-saeed-dev/thumbnail-designer-skill" target="_blank" rel="noopener">View on GitHub</a></div>
+      <div class="card reveal"><span class="pill">Mobile app</span><h3>Seen It</h3><p>My own app that recovers deleted WhatsApp messages. Designed, built and launched it, and run its marketing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">Skills</span>
+    <h2 class="sec-title reveal">Technical <em>expertise</em>.</h2>
+    <div class="tabs reveal">
+      <div class="tab-btns" role="tablist">
+        <button class="tab-btn" role="tab" id="t1" aria-controls="p1" aria-selected="true">WordPress &amp; CMS</button>
+        <button class="tab-btn" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Frontend UI/UX</button>
+        <button class="tab-btn" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Backend</button>
+        <button class="tab-btn" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Mobile &amp; desktop</button>
+        <button class="tab-btn" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">AI &amp; automation</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="p1" aria-labelledby="t1"><div><h3>Advanced WordPress solutions</h3><p>Custom plugins, multi-level WooCommerce variations and automated data syncing. Turning WordPress from a simple blog into a solid business platform.</p></div><ul><li>PHP 8+</li><li>Elementor / Elementor Pro</li><li>WooCommerce</li><li>Hooks, filters &amp; WP REST API</li><li>Custom themes</li></ul></div>
+      <div class="tab-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div><h3>Cinematic frontend experiences</h3><p>Responsive interfaces with strong typography, smooth scroll animations and 3D scenes that load fast on every device.</p></div><ul><li>HTML5 / CSS3</li><li>JavaScript (ES6+)</li><li>GSAP animations</li><li>Three.js</li><li>Tailwind CSS</li></ul></div>
+      <div class="tab-panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div><h3>Scalable backend systems</h3><p>Relational database design and fast API endpoints for business software and integrations.</p></div><ul><li>Python &amp; FastAPI</li><li>PHP</li><li>PostgreSQL</li><li>MySQL</li><li>REST API design</li></ul></div>
+      <div class="tab-panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div><h3>Cross-platform apps</h3><p>Android and Windows apps from a single Flutter codebase, with clean state management and local-first data.</p></div><ul><li>Flutter SDK &amp; Dart</li><li>Riverpod / BLoC</li><li>Drift (SQLite)</li><li>Native platform channels</li><li>Android apps</li></ul></div>
+      <div class="tab-panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden><div><h3>AI-assisted development</h3><p>Claude is part of my daily workflow for coding, debugging and testing. I also build Claude agent skills and automation pipelines that turn repeat work into one step.</p></div><ul><li>Claude &amp; Claude Code</li><li>Agent skills</li><li>MCP tool integrations</li><li>Prompt engineering</li><li>Automation pipelines</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sec-title">Questions, <em>answered</em>.</h2>
+      <p class="lead">The things clients and hiring managers ask most.</p>
+    </div>
+    <div class="reveal">
+      <details open><summary>Who is Muhammad Abdullah Saeed?</summary><p>A software developer and Information Technology graduate from Chishtian, Punjab, Pakistan. I build fast, animated, SEO-friendly websites with WordPress, Elementor and custom code, plus web apps and Flutter apps.</p></details>
+      <details><summary>Are you open to remote jobs?</summary><p>Yes. I'm looking for a long-term remote role or contract, and I'm comfortable working US, UK, EU and Gulf hours.</p></details>
+      <details><summary>What services do you offer?</summary><p>WordPress and Elementor websites, WooCommerce stores, custom plugins, SaaS dashboards and web apps, Flutter apps, API integrations, speed optimization and AI automation.</p></details>
+      <details><summary>Do you work with international clients?</summary><p>Yes. I work remotely with clients in the USA, UK, Europe, the Middle East and Pakistan, by email, WhatsApp or video call.</p></details>
+      <details><summary>Will my website be mobile-friendly and SEO-ready?</summary><p>Yes. Every site is responsive on phones, tablets and desktops, tuned for Core Web Vitals, and built with clean headings, meta tags and structured data.</p></details>
+      <details><summary>How do I start?</summary><p>Send the details through the form below or email abdullahsaeed9584@gmail.com. You'll get a reply within 24 hours.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">Contact</span>
+    <h2 class="sec-title reveal">Have a <em>role</em> or project in mind?</h2>
+    <p class="lead reveal">Whether it's a remote position, a WordPress build, a Flutter app or an API integration, I'm ready to help.</p>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="c-item"><small>Email</small><a href="mailto:abdullahsaeed9584@gmail.com">abdullahsaeed9584@gmail.com</a></div>
+        <div class="c-item"><small>WhatsApp</small><a href="https://wa.me/923091050602?text=Hi%20Abdullah%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">+92 309 1050602</a></div>
+        <div class="c-item"><small>LinkedIn</small><a href="https://www.linkedin.com/in/muhammad-abdullah-saeed-9a0755323/" target="_blank" rel="noopener">Muhammad Abdullah Saeed</a></div>
+        <div class="c-item"><small>GitHub</small><a href="https://github.com/abdullah-saeed-dev" target="_blank" rel="noopener">abdullah-saeed-dev</a></div>
+        <div class="c-item"><small>Location</small><span>Chishtian, Punjab, Pakistan · Remote</span></div>
+      </div>
+      <form class="reveal" id="contactForm" novalidate>
+        <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="f-type">Reason</label><select id="f-type" name="type"><option>Job opportunity</option><option>WordPress website</option><option>WooCommerce store</option><option>WordPress plugin</option><option>Flutter app</option><option>SaaS dashboard</option><option>Speed / AI automation</option><option>Something else</option></select></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
+        <div class="field full"><label for="f-msg">Message *</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
+        <div class="field full"><button class="btn" type="submit" style="justify-self:start">Send message</button></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-word" aria-hidden="true">LET'S BUILD</div>
+  <div class="wrap footer-row">
+    <span>© <span id="year"></span> Muhammad Abdullah Saeed</span>
+    <div class="footer-links">
+      <a href="https://github.com/abdullah-saeed-dev" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/muhammad-abdullah-saeed-9a0755323/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="Abdullah_Saeed_CV.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://nowdigiverse.com" target="_blank" rel="noopener">NowDigiverse</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header=document.querySelector('.site-header');
+  function onScroll(){header.classList.toggle('scrolled',window.scrollY>30)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var burger=document.querySelector('.burger'),menu=document.getElementById('mobileMenu'),closeBtn=menu.querySelector('.mobile-close');
+  function setMenu(open){menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',!open);burger.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';if(!open)burger.focus()}
+  burger.addEventListener('click',function(){setMenu(true);closeBtn.focus()});
+  closeBtn.addEventListener('click',function(){setMenu(false)});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+
+  var links=document.querySelectorAll('.nav-links a[href^="#"]');
+  var secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}})},{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){if(s)so.observe(s)});
+  }
+
+  var tabs=[].slice.call(document.querySelectorAll('.tab-btn'));
+  function select(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){select(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];select(n);n.focus()}})});
+
+  document.querySelectorAll('[data-service]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('f-type');[].forEach.call(s.options,function(o){if(o.text===a.dataset.service)s.value=o.text})})});
+
+  var form=document.getElementById('contactForm'),status=form.querySelector('.form-status');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var ok=true;
+    ['f-name','f-email','f-msg'].forEach(function(id){var el=document.getElementById(id),bad=!el.value.trim()||(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));el.parentNode.classList.toggle('has-error',bad);if(bad)ok=false});
+    if(!ok){status.textContent='Please fill in your name, a valid email and a message.';return}
+    var f=form.elements,body='Name: '+f.name.value+'\nEmail: '+f.email.value+'\nCompany: '+f.company.value+'\nReason: '+f.type.value+'\n\n'+f.message.value;
+    window.location.href='mailto:abdullahsaeed9584@gmail.com?subject='+encodeURIComponent(f.type.value+' — from '+f.name.value)+'&body='+encodeURIComponent(body);
+    status.textContent='Your email app should open with the message ready to send.';
+  });
+  document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

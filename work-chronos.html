@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRONOS | Luxury Watches</title>
+    
+    <!-- Premium Fonts: Playfair Display for headings, Lato for body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'] 
+                    },
+                    colors: { 
+                        brand: {
+                            navy: '#0f172a', /* Dark blue from reference */
+                            sand: '#e8e4db', /* Beige/Sand background */
+                            light: '#f9f9f9',
+                            dark: '#2c2c2c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hide Scrollbar */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        body { background-color: #f9f9f9; }
+
+        /* =========================================
+           NEW BUTTON EFFECT: DIAGONAL SWEEP
+           ========================================= */
+        .btn-luxury {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.4s ease;
+        }
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #d4af37; /* Luxury Gold Fill */
+            transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+            transform-origin: bottom left;
+            transform: skewX(-15deg) scaleX(0);
+            z-index: -1;
+        }
+        .btn-luxury:hover::before {
+            transform: skewX(-15deg) scaleX(2.5);
+        }
+        .btn-luxury:hover {
+            color: #111 !important;
+            border-color: #d4af37 !important;
+        }
+
+        /* =========================================
+           BACKGROUND & GLASSMORPHISM EFFECT
+           ========================================= */
+        .bg-animated-orbs {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            overflow: hidden;
+            z-index: 0;
+            background-color: #e8e4db; /* Base sand color */
+        }
+        /* Orb 1 */
+        .bg-animated-orbs::before {
+            content: '';
+            position: absolute;
+            top: -10%; left: -10%;
+            width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(232,228,219,0) 70%);
+            border-radius: 50%;
+            animation: floatOrb 15s infinite alternate ease-in-out;
+        }
+        /* Orb 2 */
+        .bg-animated-orbs::after {
+            content: '';
+            position: absolute;
+            bottom: -10%; right: -10%;
+            width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, rgba(232,228,219,0) 70%);
+            border-radius: 50%;
+            animation: floatOrb2 20s infinite alternate-reverse ease-in-out;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(15%, 15%) scale(1.2); }
+        }
+        @keyframes floatOrb2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-20%, -10%) scale(1.1); }
+        }
+
+        /* Glass Panel */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* =========================================
+           IMAGE REVEAL MASK (CSS for GSAP)
+           ========================================= */
+        .reveal-mask {
+            /* Initial state hidden via clip-path */
+            clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+        }
+
+        /* Giant Text Outline Effect */
+        .outline-text {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(0, 0, 0, 0.15);
+            line-height: 0.8;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-500 py-6 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-serif font-bold tracking-widest text-brand-navy uppercase gs-fade">Watches</a>
+                
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-10 gs-fade">
+                    <a href="#" class="text-xs tracking-[0.15em] font-medium text-brand-navy border-b border-brand-navy pb-1 uppercase">Home</a>
+                    <a href="#" class="text-xs tracking-[0.15em] font-medium text-gray-500 hover:text-brand-navy transition uppercase">Collection</a>
+                    <a href="#" class="text-xs tracking-[0.15em] font-medium text-gray-500 hover:text-brand-navy transition uppercase">Craftsmanship</a>
+                    <a href="#" class="text-xs tracking-[0.15em] font-medium text-gray-500 hover:text-brand-navy transition uppercase">Journal</a>
+                </nav>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-6 gs-fade">
+                    <button class="text-brand-navy hover:text-gray-500 transition"><i class="fas fa-search"></i></button>
+                    <button class="text-brand-navy hover:text-gray-500 transition relative">
+                        <i class="fas fa-shopping-bag"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECTION 1: HERO (With Animated BG & Glassmorphism) -->
+        <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+            <!-- Animated Background Layer -->
+            <div class="bg-animated-orbs"></div>
+
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    
+                    <!-- Left: Typography & Glass Card -->
+                    <div class="gs-hero-text">
+                        <h1 class="text-6xl md:text-7xl lg:text-8xl font-serif text-brand-navy leading-[1.1] mb-6">
+                            Designed to <br> Endure
+                        </h1>
+                        
+                        <!-- Glassmorphism Content Box -->
+                        <div class="glass-effect p-6 md:p-8 rounded-2xl max-w-md">
+                            <p class="text-gray-700 text-sm md:text-base leading-relaxed mb-8">
+                                Inspired by modern simplicity and crafted with unmatched detail. Our timepieces balance innovation and tradition to create a lasting impression.
+                            </p>
+                            <a href="#" class="btn-luxury inline-block bg-brand-navy text-white border border-brand-navy px-10 py-4 text-xs font-bold tracking-[0.15em] uppercase rounded-sm">
+                                View Collections
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Floating Watch Image with Clip Reveal -->
+                    <div class="relative h-[50vh] lg:h-[80vh] flex items-center justify-center gs-hero-img-container">
+                        <!-- We use a clean transparent PNG watch to float over the animated background -->
+                        <img src="https://freepngimg.com/thumb/watch/22421-5-rolex-watch-transparent-image.png" alt="Rose Gold Watch" class="relative z-10 w-4/5 max-w-md object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.3)]">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: SIGNATURE PIECES (3 Columns) -->
+        <section class="py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="text-center mb-20 section-reveal">
+                    <h2 class="text-4xl md:text-5xl font-serif text-brand-navy mb-6">Explore Our Signature Pieces</h2>
+                    <p class="text-gray-500 max-w-2xl mx-auto text-sm leading-relaxed">
+                        From early mornings to late nights, our watches move with you—symbols of confidence, precision, and individuality.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16">
+                    <!-- Product 1 -->
+                    <div class="flex flex-col items-center text-center group watch-card">
+                        <div class="w-full aspect-square bg-[#f5f5f5] mb-8 overflow-hidden rounded-sm flex items-center justify-center p-8 reveal-mask">
+                            <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-1000 group-hover:scale-110">
+                        </div>
+                        <h3 class="text-lg font-serif text-brand-navy mb-2">Classic Elegance</h3>
+                        <p class="text-xs text-gray-500 mb-4 px-4">Stainless steel with sapphire crystal</p>
+                        <span class="text-sm font-bold text-brand-navy">$3,750</span>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="flex flex-col items-center text-center group watch-card">
+                        <div class="w-full aspect-square bg-[#f5f5f5] mb-8 overflow-hidden rounded-sm flex items-center justify-center p-8 reveal-mask">
+                            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-1000 group-hover:scale-110">
+                        </div>
+                        <h3 class="text-lg font-serif text-brand-navy mb-2">Heritage Gold</h3>
+                        <p class="text-xs text-gray-500 mb-4 px-4">18k gold plating with precision dial</p>
+                        <span class="text-sm font-bold text-brand-navy">$4,200</span>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="flex flex-col items-center text-center group watch-card">
+                        <div class="w-full aspect-square bg-[#f5f5f5] mb-8 overflow-hidden rounded-sm flex items-center justify-center p-8 reveal-mask">
+                            <img src="https://images.unsplash.com/photo-1508656966838-895c25605d3c?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-1000 group-hover:scale-110">
+                        </div>
+                        <h3 class="text-lg font-serif text-brand-navy mb-2">Modern Chrono</h3>
+                        <p class="text-xs text-gray-500 mb-4 px-4">Leather strap with advanced chronographs</p>
+                        <span class="text-sm font-bold text-brand-navy">$2,950</span>
+                    </div>
+                </div>
+
+                <div class="text-center mt-16 section-reveal">
+                    <a href="#" class="btn-luxury inline-block bg-brand-navy text-white border border-brand-navy px-10 py-4 text-xs font-bold tracking-[0.15em] uppercase rounded-sm">
+                        Shop All Watches
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CHRONOS SPLIT TYPOGRAPHY (Based on image_d03493.jpg) -->
+        <section class="bg-[#9ea3a4] overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Left: Huge Typography -->
+                <div class="flex flex-col justify-center items-center py-20 md:py-0 split-text-container relative">
+                    <!-- Layered text effect -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center opacity-50">
+                        <h2 class="text-6xl md:text-8xl lg:text-9xl font-serif outline-text uppercase tracking-widest parallax-txt-1">Chronos</h2>
+                        <h2 class="text-6xl md:text-8xl lg:text-9xl font-serif outline-text uppercase tracking-widest parallax-txt-2 -mt-4 md:-mt-8">Chronos</h2>
+                        <h2 class="text-6xl md:text-8xl lg:text-9xl font-serif outline-text uppercase tracking-widest parallax-txt-3 -mt-4 md:-mt-8">Chronos</h2>
+                    </div>
+                    <!-- Solid text in middle -->
+                    <h2 class="text-6xl md:text-8xl lg:text-9xl font-serif text-white uppercase tracking-widest relative z-10 parallax-txt-main">Chronos</h2>
+                </div>
+                
+                <!-- Right: Parallax Image -->
+                <div class="reveal-mask img-split-1">
+                    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover min-h-[50vh] parallax-img" alt="Luxury Watch Detail">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: BUILT WITH PRECISION (Based on image_d03493.jpg) -->
+        <section class="py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24 items-center">
+                    <!-- Left: Blue Silk Background Image -->
+                    <div class="relative reveal-mask img-split-2 p-6 md:p-10 bg-brand-light">
+                        <div class="aspect-[4/5] w-full overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover parallax-img-slow" alt="Watch on blue silk">
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Text Content -->
+                    <div class="space-y-8 precision-text">
+                        <h2 class="text-4xl md:text-5xl font-serif text-brand-navy">Built with Precision</h2>
+                        <div class="space-y-6 text-sm text-gray-500 leading-loose">
+                            <p>
+                                Our master watchmakers combine traditional craftsmanship with modern innovation, ensuring every movement is a masterpiece of precision. Each watch reflects a legacy of dedication, passion, and artistry—built not just to tell time, but to define it.
+                            </p>
+                            <p>
+                                Designed for those who appreciate subtle sophistication and the quiet confidence of excellence, our timepieces are more than accessories; they are expressions of character, endurance, and refined taste.
+                            </p>
+                        </div>
+                        <a href="#" class="btn-luxury inline-block bg-brand-navy text-white border border-brand-navy px-8 py-4 text-xs font-bold tracking-[0.15em] uppercase rounded-sm mt-4">
+                            Discover the Process
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: FULL WIDTH BANNER -->
+        <section class="relative h-[60vh] overflow-hidden reveal-mask banner-section">
+            <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=1600" class="absolute inset-0 w-full h-full object-cover parallax-banner" alt="Banner Image">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 banner-text">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-6">Designed for Every Moment.</h2>
+                <p class="text-white/80 text-sm md:text-base max-w-2xl font-light tracking-wide mb-10">
+                    From early mornings to late nights, our watches move with you—symbols of confidence, precision, and individuality.
+                </p>
+                <a href="#" class="btn-luxury bg-white text-brand-navy border border-white px-10 py-4 text-xs font-bold tracking-[0.15em] uppercase rounded-sm">
+                    Discover Your Style
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 6: SIMPLICITY -->
+        <section class="py-32 bg-white text-center">
+            <div class="max-w-3xl mx-auto px-6 section-reveal">
+                <h2 class="text-4xl md:text-5xl font-serif text-brand-navy mb-8">Simplicity is the Ultimate Luxury</h2>
+                <p class="text-gray-500 text-sm leading-loose">
+                    We believe great design doesn't need to shout. It speaks through balance, proportion, and detail. Every piece we create reflects this philosophy.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark pt-24 pb-12 text-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-16 footer-reveal">
+                
+                <!-- Brand Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-xl font-serif font-bold tracking-widest uppercase mb-6">Chronos</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-8">
+                        Timeless by Design. Crafting luxury timepieces that stand as symbols of elegance and precision for generations.
+                    </p>
+                    <div class="flex space-x-6 text-lg text-gray-400">
+                        <a href="#" class="hover:text-white transition transform hover:scale-110"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-white transition transform hover:scale-110"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-white transition transform hover:scale-110"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-white transition transform hover:scale-110"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-sm font-serif mb-6 uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-4 text-xs text-gray-400 tracking-wide">
+                        <li><a href="#" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition">Collection</a></li>
+                        <li><a href="#" class="hover:text-white transition">About</a></li>
+                        <li><a href="#" class="hover:text-white transition">Journal</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-sm font-serif mb-6 uppercase tracking-wider">Contact Us</h4>
+                    <ul class="space-y-4 text-xs text-gray-400 tracking-wide">
+                        <li>+1 (555) 123-4567</li>
+                        <li>info@chronos.com</li>
+                        <li>Store Locator</li>
+                        <li>Customer Service</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-gray-700 pt-8 text-center footer-reveal">
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest">
+                    &copy; 2026 WATCHES — All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // ==========================================
+            // 1. Header Scroll Effect
+            // ==========================================
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'border-gray-100');
+                    header.classList.remove('bg-transparent', 'border-transparent');
+                } else {
+                    header.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'border-gray-100');
+                    header.classList.add('bg-transparent', 'border-transparent');
+                }
+            });
+
+            // ==========================================
+            // 2. Initial Page Load Animation
+            // ==========================================
+            const tlLoad = gsap.timeline();
+            
+            // Fade in Header items
+            tlLoad.from(".gs-fade", { y: -20, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out" })
+            
+            // Hero Text slide up and fade
+            .from(".gs-hero-text h1", { y: 50, opacity: 0, duration: 1.2, ease: "power4.out" }, "-=0.5")
+            .from(".gs-hero-text .glass-effect", { y: 30, opacity: 0, duration: 1, ease: "power3.out" }, "-=0.8")
+            
+            // Hero Image Floating Entrance (Different from scale/zoom)
+            .from(".gs-hero-img-container img", { 
+                y: 100, 
+                opacity: 0, 
+                rotation: -5,
+                duration: 1.5, 
+                ease: "back.out(1.2)" 
+            }, "-=1");
+
+            // Continuous slow float for Hero Image
+            gsap.to(".gs-hero-img-container img", {
+                y: -15,
+                duration: 3,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            // ==========================================
+            // 3. CLIP-PATH WIPE REVEAL ANIMATIONS (The Premium Touch)
+            // ==========================================
+            // This applies to all images with class 'reveal-mask'
+            gsap.utils.toArray('.reveal-mask').forEach(elem => {
+                gsap.to(elem, {
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: "top 85%", // Triggers when top of image hits 85% of viewport
+                    },
+                    clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", // Fully open mask
+                    duration: 1.5,
+                    ease: "power4.inOut"
+                });
+            });
+
+            // Text section reveals (Fade & Slide Up)
+            gsap.utils.toArray('.section-reveal').forEach(elem => {
+                gsap.from(elem, {
+                    scrollTrigger: { trigger: elem, start: "top 85%" },
+                    y: 40, opacity: 0, duration: 1, ease: "power3.out"
+                });
+            });
+
+            // Watch Cards Stagger Reveal
+            gsap.from(".watch-card", {
+                scrollTrigger: { trigger: ".watch-card", start: "top 80%" },
+                y: 60, opacity: 0, duration: 1, stagger: 0.2, ease: "power3.out"
+            });
+
+            // ==========================================
+            // 4. PARALLAX EFFECTS
+            // ==========================================
+            // Split Typography Parallax
+            gsap.to(".parallax-txt-1", { scrollTrigger: { trigger: ".split-text-container", scrub: true }, x: -50, ease: "none" });
+            gsap.to(".parallax-txt-2", { scrollTrigger: { trigger: ".split-text-container", scrub: true }, x: 50, ease: "none" });
+            gsap.to(".parallax-txt-3", { scrollTrigger: { trigger: ".split-text-container", scrub: true }, x: -30, ease: "none" });
+            
+            // Image Parallax (Moving image slightly slower than scroll)
+            gsap.to(".parallax-img", {
+                scrollTrigger: { trigger: ".img-split-1", scrub: true },
+                yPercent: 15, ease: "none"
+            });
+            
+            gsap.to(".parallax-img-slow", {
+                scrollTrigger: { trigger: ".img-split-2", scrub: true },
+                yPercent: 10, scale: 1.1, ease: "none"
+            });
+
+            // Precision Text Stagger
+            gsap.from(".precision-text > *", {
+                scrollTrigger: { trigger: ".precision-text", start: "top 80%" },
+                y: 30, opacity: 0, duration: 1, stagger: 0.2, ease: "power3.out"
+            });
+
+            // Banner Text & Parallax
+            gsap.to(".parallax-banner", {
+                scrollTrigger: { trigger: ".banner-section", scrub: true },
+                yPercent: 20, ease: "none"
+            });
+            gsap.from(".banner-text > *", {
+                scrollTrigger: { trigger: ".banner-section", start: "top 70%" },
+                y: 40, opacity: 0, duration: 1, stagger: 0.2, ease: "power3.out"
+            });
+
+            // Footer Reveal
+            gsap.from(".footer-reveal", {
+                scrollTrigger: { trigger: "footer", start: "top 90%" },
+                y: 30, opacity: 0, duration: 1, stagger: 0.2, ease: "power3.out"
+            });
+        });
+    </script>
+</body>
+</html>

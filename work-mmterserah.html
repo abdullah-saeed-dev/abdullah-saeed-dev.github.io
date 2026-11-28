@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crafting Dining Experiences</title>
+    
+    <!-- Icons & Fonts -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL VARIABLES --- */
+        :root {
+            --bg-color: #FDFBF7;
+            --text-dark: #222222;
+            --text-light: #666666;
+            --accent: #F26E22;
+            --white: #ffffff;
+            
+            /* Section 2 & 3 Art Variables */
+            --cream: #F6F1E8;
+            --ink: #221C16;
+            --terracotta: #B0492E;
+            --olive: #5C6B3F;
+            --gold: #A9863F;
+            --line: rgba(34,28,22,0.12);
+
+            /* Footer Specific Variables */
+            --night: #171310;
+            --f-cream: #F5F0E6;
+            --ember: #C9A15C;
+            --clay: #B0492E;
+            --f-line: rgba(245,240,230,0.14);
+            --dim: rgba(245,240,230,0.58);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* --- Scroll Animations (Global) --- */
+        .fade-up { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.active { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+
+        /* =========================================
+           GLOBAL ANIMATED BUTTON 
+           ========================================= */
+        .btn-animated {
+            position: relative; display: inline-flex; align-items: center; gap: 10px; margin-top: 22px;
+            padding: 16px 34px; border: 1px solid var(--ink); border-radius: 999px; background: transparent;
+            color: var(--ink); font-family: 'Instrument Sans', sans-serif; font-size: 14.5px; font-weight: 600;
+            letter-spacing: 0.02em; cursor: pointer; overflow: hidden; isolation: isolate; text-decoration: none;
+            transition: color .45s ease, border-color .45s ease, transform 0.5s ease;
+            white-space: nowrap;
+        }
+        .btn-animated::before { 
+            content: ''; position: absolute; inset: 0; background: var(--ink); border-radius: 999px; 
+            transform: translateY(101%); transition: transform .45s cubic-bezier(.65,0,.35,1); z-index: -1; 
+        }
+        .btn-animated:hover { color: var(--cream); border-color: var(--ink); }
+        .btn-animated:hover::before { transform: translateY(0); }
+        .btn-animated svg { width: 14px; height: 14px; transition: transform .45s cubic-bezier(.65,0,.35,1); }
+        .btn-animated:hover svg { transform: translate(3px,-3px); }
+
+        /* =========================================
+           HEADER (Sticky + Glassmorphism + Mobile Menu)
+           ========================================= */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 5%; position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(253, 251, 247, 0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05); transition: all 0.3s ease;
+        }
+        .logo { font-weight: 600; font-size: 1.2rem; letter-spacing: 1px; z-index: 1001; }
+        
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a.active, .nav-links a:hover { color: var(--accent); }
+        
+        .header-right { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; font-weight: 500; cursor: pointer; z-index: 1001; }
+        .header-right span:hover { color: var(--accent); }
+        
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-dark); z-index: 1001; }
+
+        /* --- Hero Section --- */
+        #hero {
+            min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; padding-top: 100px; position: relative;
+        }
+        .hero-gallery {
+            position: relative; width: 100%; height: 400px;
+            display: flex; justify-content: center; align-items: center; margin-bottom: 40px;
+        }
+        .gallery-img {
+            position: absolute; width: 240px; height: 340px; border-radius: 15px;
+            object-fit: cover; box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: transform 0.4s ease, opacity 0.4s ease, box-shadow 0.4s ease; border: 5px solid var(--white);
+        }
+        .img-center { z-index: 5; transform: translateY(-20px) scale(1); }
+        .img-mid-left { z-index: 4; transform: translateX(-180px) translateY(10px) rotate(-8deg) scale(1); }
+        .img-mid-right { z-index: 4; transform: translateX(180px) translateY(10px) rotate(8deg) scale(1); }
+        .img-far-left { z-index: 3; transform: translateX(-340px) translateY(60px) rotate(-16deg) scale(1); opacity: 0.7; }
+        .img-far-right { z-index: 3; transform: translateX(340px) translateY(60px) rotate(16deg) scale(1); opacity: 0.7; }
+
+        .gallery-img:hover { z-index: 10; opacity: 1; box-shadow: 0 25px 45px rgba(0,0,0,0.15); }
+        .img-center:hover { transform: translateY(-40px) scale(1.05); }
+        .img-mid-left:hover { transform: translateX(-180px) translateY(-10px) rotate(-8deg) scale(1.05); }
+        .img-mid-right:hover { transform: translateX(180px) translateY(-10px) rotate(8deg) scale(1.05); }
+        .img-far-left:hover { transform: translateX(-340px) translateY(40px) rotate(-16deg) scale(1.05); }
+        .img-far-right:hover { transform: translateX(340px) translateY(40px) rotate(16deg) scale(1.05); }
+
+        .hero-text { text-align: center; max-width: 800px; padding: 0 20px; }
+        .hero-text h1 { font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 300; line-height: 1.2; color: var(--text-dark); margin-bottom: 20px; }
+        .hero-text h1 .highlight { font-family: 'Playfair Display', serif; font-style: italic; color: var(--accent); font-weight: 500; }
+        .hero-text p { color: var(--text-light); font-size: 1rem; line-height: 1.6; max-width: 600px; margin: 0 auto; }
+
+        /* --- SECTION 2: OUR PHILOSOPHY (CSS ART) --- */
+        #custom-art-section { background: var(--cream); color: var(--ink); font-family: 'Instrument Sans', sans-serif; border-radius: 40px; margin: 0 2% 50px 2%; overflow: hidden;}
+        .art-wrap { max-width: 1240px; margin: 0 auto; padding: 120px 5%; display: grid; grid-template-columns: 1fr 1.05fr; gap: 80px; align-items: center; }
+        .art-eyebrow { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 26px; opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+        .art-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--terracotta); transform-origin: left; transform: scaleX(0); transition: transform .8s ease .3s; }
+        .art-wrap.in .art-eyebrow::before { transform: scaleX(1); }
+        .art-wrap.in .art-eyebrow { opacity: 1; transform: translateY(0); }
+        .art-wrap h2 { font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -0.01em; margin-bottom: 30px; }
+        .art-wrap h2 span { display: block; overflow: hidden; }
+        .art-wrap h2 span em { font-style: italic; color: var(--terracotta); }
+        .art-wrap h2 span b { display: inline-block; transform: translateY(110%); transition: transform .9s cubic-bezier(.16,1,.3,1); }
+        .art-wrap h2 span:nth-child(1) b { transition-delay: .15s; }
+        .art-wrap h2 span:nth-child(2) b { transition-delay: .28s; }
+        .art-wrap.in h2 span b { transform: translateY(0); }
+        .art-wrap p { font-size: 17px; line-height: 1.75; color: rgba(34,28,22,0.72); max-width: 46ch; margin-bottom: 20px; opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+        .art-wrap.in p { opacity: 1; transform: translateY(0); }
+        .art-wrap.in p:nth-of-type(1) { transition-delay: .45s; }
+        .art-wrap.in p:nth-of-type(2) { transition-delay: .55s; }
+        
+        .plate-frame { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 4/3.2; background: linear-gradient(140deg,#2B2018,#171009); clip-path: inset(0 0 100% 0); transition: clip-path 1.1s cubic-bezier(.16,1,.3,1) .1s; width: 100%;}
+        .art-wrap.in .plate-frame { clip-path: inset(0 0 0 0); }
+        .plate-frame .board { position: absolute; inset: 0; background: repeating-linear-gradient(100deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 26px), radial-gradient(120% 100% at 20% 15%, #3a2a1c, #150e08 70%); }
+        .plate { position: absolute; left: 50%; top: 52%; width: 78%; aspect-ratio: 1/1; transform: translate(-50%,-50%) scale(0.9) rotate(-3deg); border-radius: 50%; background: radial-gradient(circle at 38% 32%, #fdfaf3, #ece4d4 62%, #d8cbb2 100%); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6), inset 0 0 0 10px rgba(255,255,255,0.35); transition: transform 1.2s cubic-bezier(.16,1,.3,1) .3s; }
+        .art-wrap.in .plate { transform: translate(-50%,-50%) scale(1) rotate(0deg); }
+        .fries { position: absolute; inset: 14% 30% 22% 12%; }
+        .fry { position: absolute; width: 8px; height: 52px; background: linear-gradient(180deg,#E8A44A,#C97A2C); border-radius: 3px; box-shadow: inset -2px 0 3px rgba(0,0,0,0.25); opacity: 0; transform: translateY(10px) rotate(var(--r,0deg)); transition: opacity .5s ease var(--d,0s), transform .5s ease var(--d,0s); }
+        .art-wrap.in .fry { opacity: 1; transform: translateY(0) rotate(var(--r,0deg)); }
+        .steak { position: absolute; right: 6%; top: 18%; bottom: 18%; width: 44%; background: repeating-linear-gradient(115deg, rgba(0,0,0,0.12) 0 2px, transparent 2px 9px), linear-gradient(100deg,#7A3324,#5C2015 55%,#7A3324); border-radius: 38% 46% 42% 50% / 50% 42% 50% 46%; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.18); transform: translateX(24px); opacity: 0; transition: opacity .6s ease .55s, transform .6s ease .55s; }
+        .art-wrap.in .steak { opacity: 1; transform: translateX(0); }
+        .herb { position: absolute; width: 14px; height: 6px; background: var(--olive); border-radius: 0 100% 0 100%; opacity: 0; transform: scale(0); transition: opacity .4s ease var(--d,0s), transform .4s ease var(--d,0s); }
+        .art-wrap.in .herb { opacity: .92; transform: scale(1) rotate(var(--r,0deg)); }
+        .knife { position: absolute; top: 8%; right: -6%; width: 64%; height: 14px; transform-origin: left center; transform: rotate(-32deg) translateX(-30%); opacity: 0; transition: opacity .5s ease .8s, transform .8s cubic-bezier(.16,1,.3,1) .8s; }
+        .art-wrap.in .knife { opacity: 1; transform: rotate(-32deg) translateX(0); }
+        .knife .blade { position: absolute; left: 0; top: 3px; width: 70%; height: 8px; background: linear-gradient(90deg,#e9edf0,#b9c2c8); border-radius: 2px 8px 8px 2px; overflow: hidden; }
+        .knife .blade::after { content: ''; position: absolute; top: 0; bottom: 0; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.9), transparent); animation: glint 3.2s ease-in-out 1.6s infinite; }
+        .knife .handle { position: absolute; right: 0; top: 0; width: 26%; height: 14px; background: linear-gradient(90deg,#2b2018,#171009); border-radius: 6px; }
+        @keyframes glint { 0%,60%,100%{transform: translateX(-160%);} 75%{transform: translateX(340%);} }
+
+        /* --- SECTION 3: UNIQUE CONCEPTS --- */
+        #unique-concepts { background: var(--cream); color: var(--ink); font-family: 'Instrument Sans', sans-serif; border-radius: 40px; margin: 0 2% 100px 2%; }
+        .concepts-wrap { max-width: 1240px; margin: 0 auto; padding: 100px 5%; }
+        .concepts-head { text-align: center; max-width: 640px; margin: 0 auto 60px; }
+        .concepts-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 20px; opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+        .concepts-eyebrow::before, .concepts-eyebrow::after { content: ''; width: 22px; height: 1px; background: var(--terracotta); transform: scaleX(0); transition: transform .7s ease .25s; }
+        .concepts-wrap.in .concepts-eyebrow { opacity: 1; transform: translateY(0); }
+        .concepts-wrap.in .concepts-eyebrow::before, .concepts-wrap.in .concepts-eyebrow::after { transform: scaleX(1); }
+        .concepts-wrap h2 { font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.01em; overflow: hidden; }
+        .concepts-wrap h2 b { display: inline-block; transform: translateY(115%); transition: transform .9s cubic-bezier(.16,1,.3,1) .15s; }
+        .concepts-wrap.in h2 b { transform: translateY(0); }
+        .concepts-wrap h2 em { font-style: italic; color: var(--terracotta); }
+        .concepts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .concept-card { position: relative; background: #FFFEFC; border: 1px solid var(--line); border-radius: 14px; padding: 52px 34px 42px; text-align: center; opacity: 0; transform: translateY(34px); transition: opacity .7s ease var(--cd,0s), transform .7s ease var(--cd,0s), box-shadow .4s ease, border-color .4s ease; }
+        .concepts-wrap.in .concept-card { opacity: 1; transform: translateY(0); }
+        .concept-card:hover { box-shadow: 0 26px 50px -22px rgba(34,28,22,0.22); border-color: transparent; }
+        .concept-card::after { content: ''; position: absolute; left: 34px; right: 34px; bottom: 0; height: 2px; background: var(--terracotta); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.65,0,.35,1); }
+        .concept-card:hover::after { transform: scaleX(1); }
+        .icon-ring { width: 64px; height: 64px; margin: 0 auto 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(176,73,46,0.08); transition: transform .5s cubic-bezier(.34,1.56,.64,1), background .4s ease; }
+        .concept-card:hover .icon-ring { transform: rotate(-8deg) scale(1.06); background: rgba(176,73,46,0.13); }
+        .icon-ring svg { width: 26px; height: 26px; stroke: var(--terracotta); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+        .concept-card h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 22px; margin-bottom: 14px; }
+        .concept-card p { font-size: 15px; line-height: 1.7; color: rgba(34,28,22,0.66); }
+        .card-num { position: absolute; top: 20px; right: 24px; font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; color: rgba(34,28,22,0.28); }
+
+        /* =========================================
+           SECTION 4: HORIZONTAL SCROLL GALLERY
+           ========================================= */
+        .horizontal-scroll-section { position: relative; height: 300vh; height: 300dvh; background: var(--cream); }
+        .sticky-wrapper { position: sticky; top: 0; height: 100vh; height: 100dvh; width: 100%; overflow: hidden; display: flex; align-items: center; }
+        .horizontal-content { display: flex; height: 100vh; height: 100dvh; width: 300vw; will-change: transform; }
+        
+        .slide { width: 100vw; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 0 5%; }
+        .slide-inner { display: flex; width: 100%; max-width: 1400px; height: 70vh; background: var(--white); border-radius: 30px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.05); }
+        .slide-img { width: 50%; height: 100%; object-fit: cover; }
+        .slide-info { width: 50%; padding: 5% 60px; display: flex; flex-direction: column; justify-content: center; font-family: 'Instrument Sans', sans-serif; }
+        .slide-info h2 { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 20px; line-height: 1.1; color: var(--ink); }
+        .slide-info p { font-size: 1.1rem; color: rgba(34,28,22,0.72); margin-bottom: 40px; line-height: 1.6; }
+
+        /* =========================================
+           SECTION 5: FOOTER (REDESIGN)
+           ========================================= */
+        footer {
+            background: var(--night); color: var(--f-cream);
+            font-family: 'Instrument Sans', sans-serif;
+            padding: 80px 5% 0; overflow: hidden; border-top: none; 
+        }
+        footer .footer-grid {
+            max-width: 1280px; margin: 0 auto; display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1.1fr; gap: 40px;
+            padding-bottom: 60px; border-bottom: 1px solid var(--f-line);
+        }
+        footer .brand-col p { color: var(--dim); font-size: 14.5px; line-height: 1.75; max-width: 34ch; margin: 18px 0 26px; }
+        footer .wordmark { font-family: 'Fraunces', serif; font-weight: 500; font-style: italic; font-size: 26px; letter-spacing: 0.01em; }
+        footer .newsletter { display: flex; gap: 0; border-bottom: 1px solid var(--f-line); max-width: 290px; padding-bottom: 10px; }
+        footer .newsletter input { flex: 1; background: transparent; border: none; outline: none; color: var(--f-cream); font-size: 14px; font-family: 'Instrument Sans', sans-serif; width: 100%; }
+        footer .newsletter input::placeholder { color: rgba(245,240,230,0.4); }
+        footer .newsletter button { background: none; border: none; color: var(--ember); cursor: pointer; display: flex; align-items: center; }
+        footer .newsletter button svg { width: 18px; height: 18px; stroke: var(--ember); fill: none; stroke-width: 1.8; transition: transform .35s cubic-bezier(.65,0,.35,1); }
+        footer .newsletter button:hover svg { transform: translateX(4px); }
+        footer h4 { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); margin-bottom: 22px; }
+        footer .links { list-style: none; }
+        footer .links li { margin-bottom: 14px; }
+        footer .links a { color: var(--f-cream); text-decoration: none; font-size: 15px; position: relative; padding-bottom: 2px; }
+        footer .links a::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1px; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.65,0,.35,1); }
+        footer .links a:hover::after { transform: scaleX(1); }
+        footer address { font-style: normal; color: var(--dim); font-size: 14.5px; line-height: 1.9; }
+        footer .socials { display: flex; gap: 12px; margin-top: 26px; }
+        footer .soc { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--f-line); display: flex; align-items: center; justify-content: center; color: var(--f-cream); text-decoration: none; transition: background .4s ease, border-color .4s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
+        footer .soc svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+        footer .soc:hover { background: var(--clay); border-color: var(--clay); transform: translateY(-4px) rotate(-6deg); }
+        footer .huge { max-width: 1280px; margin: 0 auto; padding: 50px 0 30px; font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(40px, 11vw, 168px); line-height: 0.86; letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1px rgba(245,240,230,0.55); white-space: nowrap; text-align: center; }
+        footer .bottom { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 26px 0 30px; border-top: 1px solid var(--f-line); font-size: 13px; color: var(--dim); flex-wrap: wrap; gap: 14px; }
+        footer .bottom .legal { display: flex; gap: 24px; }
+        footer .bottom a { color: var(--dim); text-decoration: none; }
+        footer .bottom a:hover { color: var(--ember); }
+        footer .rise { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+        footer .rise.in { opacity: 1; transform: translateY(0); }
+
+        /* =========================================
+           MOBILE RESPONSIVENESS
+           ========================================= */
+        @media (max-width: 992px) {
+            /* Navigation Mobile Toggle */
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 250px; height: 100vh;
+                background: rgba(253, 251, 247, 0.95); backdrop-filter: blur(15px);
+                flex-direction: column; padding: 80px 30px; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+                transition: 0.4s ease-in-out;
+            }
+            .nav-links.active { right: 0; }
+            .menu-toggle { display: block; }
+
+            /* Hero Layout Mobile */
+            .hero-gallery { height: 300px; }
+            .img-far-left, .img-far-right { display: none; }
+            .gallery-img { width: 160px; height: 240px; }
+            .img-mid-left { transform: translateX(-90px) translateY(10px) rotate(-6deg); }
+            .img-mid-right { transform: translateX(90px) translateY(10px) rotate(6deg); }
+            .img-mid-left:hover { transform: translateX(-90px) translateY(-10px) rotate(-6deg) scale(1.05); }
+            .img-mid-right:hover { transform: translateX(90px) translateY(-10px) rotate(6deg) scale(1.05); }
+
+            /* Art & Concepts Grids */
+            .art-wrap { grid-template-columns: 1fr; padding: 60px 5%; gap: 50px; text-align: center; }
+            .art-eyebrow { justify-content: center; }
+            .art-wrap p { margin-left: auto; margin-right: auto; }
+            
+            .concepts-grid { grid-template-columns: 1fr; }
+            .concepts-wrap { padding: 60px 5%; }
+
+            /* Horizontal Slider Adjustments for Mobile */
+            .slide-inner { flex-direction: column; height: 80vh; height: 80dvh; }
+            .slide-img { width: 100%; height: 45%; }
+            .slide-info { width: 100%; height: 55%; padding: 30px 20px; align-items: center; text-align: center; }
+            .slide-info h2 { font-size: 2rem; margin-bottom: 10px; }
+            .slide-info p { font-size: 1rem; margin-bottom: 20px; }
+        }
+
+        @media (max-width: 600px) {
+            /* Footer single column on small screens */
+            footer .footer-grid { grid-template-columns: 1fr; row-gap: 40px; text-align: center; }
+            footer .newsletter { margin: 0 auto; }
+            footer .links a::after { left: 50%; transform: translateX(-50%) scaleX(0); transform-origin: center; }
+            footer .socials { justify-content: center; }
+            footer .bottom { flex-direction: column; text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header class="fade-up">
+        <div class="logo">MMTERSERAH</div>
+        <nav class="nav-links" id="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#custom-art-section">About</a>
+            <a href="#unique-concepts">Brands</a>
+            <a href="#horizontal-section">Gallery</a>
+        </nav>
+        <div class="header-right">
+            <span class="cart-text">Cart (0)</span>
+            <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="hero">
+        <div class="hero-gallery fade-up delay-1">
+            <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=600&auto=format&fit=crop" class="gallery-img img-far-left" alt="Dining">
+            <img src="https://images.unsplash.com/photo-1579027989536-b7b1f875659b?q=80&w=600&auto=format&fit=crop" class="gallery-img img-mid-left" alt="Chef">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=600&auto=format&fit=crop" class="gallery-img img-center" alt="Interior">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=600&auto=format&fit=crop" class="gallery-img img-mid-right" alt="Sushi">
+            <img src="https://images.unsplash.com/photo-1528605105345-5344ea20e269?q=80&w=600&auto=format&fit=crop" class="gallery-img img-far-right" alt="Customer">
+        </div>
+        <div class="hero-text fade-up delay-2">
+            <h1>Crafting Dining & Lifestyle <br> <span class="highlight">Experiences</span> in Tokyo</h1>
+            <p>A premium restaurant with iconic interior design and high-quality menus, offering an elegant dining experience in Tokyo.</p>
+        </div>
+    </section>
+
+    <!-- 3. CUSTOM CSS ART SECTION -->
+    <section id="custom-art-section">
+        <div class="art-wrap" id="art-section">
+            <div>
+                <div class="art-eyebrow">Our Philosophy</div>
+                <h2><span><b>Elevating the <em>Art</em></b></span><span><b>of Fine Dining</b></span></h2>
+                <p>We believe every meal is a journey. From the moment you step into our meticulously designed spaces to the final bite of our masterfully crafted dishes, we ensure an unforgettable experience.</p>
+                <p>Our ingredients are sourced locally and internationally, bringing authentic flavor straight to your table.</p>
+                <a href="#" class="btn-animated">
+                    Discover More
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
+                </a>
+            </div>
+            <div class="plate-frame">
+                <div class="board"></div>
+                <div class="plate">
+                    <div class="fries">
+                        <div class="fry" style="left:8%; top:40%; --r:-14deg; --d:.1s"></div>
+                        <div class="fry" style="left:18%; top:20%; --r:-6deg; --d:.16s"></div>
+                        <div class="fry" style="left:28%; top:38%; --r:10deg; --d:.1s"></div>
+                        <div class="fry" style="left:14%; top:55%; --r:4deg; --d:.22s"></div>
+                        <div class="fry" style="left:34%; top:15%; --r:-18deg; --d:.28s"></div>
+                        <div class="fry" style="left:40%; top:40%; --r:8deg; --d:.18s"></div>
+                        <div class="fry" style="left:24%; top:5%; --r:-2deg; --d:.34s"></div>
+                        <div class="fry" style="left:6%; top:12%; --r:-24deg; --d:.4s"></div>
+                        <div class="fry" style="left:46%; top:22%; --r:16deg; --d:.24s"></div>
+                    </div>
+                    <div class="steak"></div>
+                    <div class="herb" style="left:30%; top:30%; --r:20deg; --d:.6s"></div>
+                    <div class="herb" style="left:42%; top:48%; --r:-10deg; --d:.66s"></div>
+                    <div class="herb" style="left:60%; top:24%; --r:40deg; --d:.72s"></div>
+                    <div class="herb" style="left:66%; top:58%; --r:-30deg; --d:.78s"></div>
+                    <div class="herb" style="left:52%; top:66%; --r:8deg; --d:.84s"></div>
+                    <div class="knife"><div class="blade"></div><div class="handle"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. UNIQUE CONCEPTS SECTION -->
+    <section id="unique-concepts">
+        <div class="concepts-wrap" id="concepts-section">
+            <div class="concepts-head">
+                <div class="concepts-eyebrow">What We Offer</div>
+                <h2><b>Unique <em>Concepts</em></b></h2>
+            </div>
+            <div class="concepts-grid">
+                <div class="concept-card" style="--cd:.1s">
+                    <span class="card-num">01</span>
+                    <div class="icon-ring"><svg viewBox="0 0 24 24"><path d="M7 2v8a2 2 0 0 0 4 0V2M7 2v20M11 2v6M17 2c-1.5 2-1.5 6 0 8v10"/></svg></div>
+                    <h3>Signature Dining</h3>
+                    <p>Exclusive course menus prepared by our executive chefs using seasonal ingredients.</p>
+                </div>
+                <div class="concept-card" style="--cd:.22s">
+                    <span class="card-num">02</span>
+                    <div class="icon-ring"><svg viewBox="0 0 24 24"><path d="M5 3h14l-6.2 7.4V19h3.2M9.8 19H13M12.8 10.4V19M5 3l6.2 7.4"/></svg></div>
+                    <h3>Lounge &amp; Bar</h3>
+                    <p>Artisanal cocktails and a curated selection of wines in an intimate setting.</p>
+                </div>
+                <div class="concept-card" style="--cd:.34s">
+                    <span class="card-num">03</span>
+                    <div class="icon-ring"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-6 6 6v10M10 20v-6h4v6"/></svg></div>
+                    <h3>Private Events</h3>
+                    <p>Customizable spaces for your corporate gatherings, weddings, and celebrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. HORIZONTAL SCROLL GALLERY -->
+    <section id="horizontal-section" class="horizontal-scroll-section">
+        <div class="sticky-wrapper">
+            <div class="horizontal-content" id="h-content">
+                
+                <div class="slide">
+                    <div class="slide-inner">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1000&auto=format&fit=crop" alt="Slide 1" class="slide-img">
+                        <div class="slide-info">
+                            <h2>Taste the <em>Extraordinary</em></h2>
+                            <p>Reserve your table today for an evening of luxury. Experience flavors that transcend borders, meticulously crafted for your delight.</p>
+                            <a href="#" class="btn-animated">
+                                Book a Table
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="slide-inner">
+                        <div class="slide-info" style="background: var(--cream);">
+                            <h2>Artisan <em>Ingredients</em></h2>
+                            <p>We source the finest local produce and rare international spices to create dishes that awaken the senses and comfort the soul.</p>
+                            <a href="#" class="btn-animated">
+                                View Menu
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
+                            </a>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1000&auto=format&fit=crop" alt="Slide 2" class="slide-img">
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="slide-inner">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop" alt="Slide 3" class="slide-img">
+                        <div class="slide-info">
+                            <h2>A Journey of <em>Senses</em></h2>
+                            <p>Step into an ambiance designed to complement your culinary journey. Every detail in our restaurant is curated for perfection.</p>
+                            <a href="#" class="btn-animated">
+                                Explore Venue
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. REDESIGNED FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="brand-col rise">
+                <div class="wordmark">Mmterserah</div>
+                <p>An evening restaurant crafted around slow food, warm light, and honest ingredients.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Your email address">
+                    <button aria-label="Subscribe"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                </div>
+            </div>
+      
+            <div class="rise">
+                <h4>Explore</h4>
+                <ul class="links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Menu</a></li>
+                    <li><a href="#">Reservations</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+      
+            <div class="rise">
+                <h4>Visit</h4>
+                <address>
+                    14 Harbour Lane<br>
+                    Bahawalpur, Punjab<br>
+                    Open Tue–Sun, 5pm–1am
+                </address>
+            </div>
+      
+            <div class="rise">
+                <h4>Connect</h4>
+                <address>hello@mmterserah.com<br>+92 300 000 0000</address>
+                <div class="socials">
+                    <a class="soc" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+                    <a class="soc" href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M22 4.5c-.8.4-1.6.6-2.5.7a4.3 4.3 0 0 0 1.9-2.4c-.9.5-1.8.9-2.8 1.1A4.3 4.3 0 0 0 11.3 8c0 .3 0 .7.1 1A12.2 12.2 0 0 1 2.6 4a4.3 4.3 0 0 0 1.3 5.7c-.7 0-1.4-.2-2-.5v.1c0 2.1 1.5 3.8 3.4 4.2-.6.2-1.3.2-1.9.1a4.3 4.3 0 0 0 4 3A8.6 8.6 0 0 1 1 18.6 12.2 12.2 0 0 0 7.6 20.5c8 0 12.4-6.6 12.4-12.4v-.6c.9-.6 1.6-1.3 2-2.2z"/></svg></a>
+                    <a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4.5a2.5 2.5 0 0 1 5 0V17M11 10v7"/></svg></a>
+                </div>
+            </div>
+        </div>
+      
+        <div class="huge rise">MMTERSERAH</div>
+      
+        <div class="bottom">
+            <span>© 2026 Mmterserah. All rights reserved.</span>
+            <div class="legal">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if(navLinks.classList.contains('active')){
+                mobileMenuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
+        });
+
+        // 1. General Fade-Up
+        document.addEventListener("DOMContentLoaded", function() {
+            const genericObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.fade-up').forEach(el => genericObserver.observe(el));
+        });
+
+        // 2. CSS Art Section
+        const artSection = document.getElementById('art-section');
+        const artObserver = new IntersectionObserver((entries) => {
+            entries.forEach(en => { if(en.isIntersecting) { artSection.classList.add('in'); artObserver.disconnect(); } });
+        }, { threshold: 0.3 });
+        if(artSection) artObserver.observe(artSection);
+
+        const frame = document.querySelector('.plate-frame');
+        if(frame && window.innerWidth > 992){
+            frame.addEventListener('mousemove', (e) => {
+                const r = frame.getBoundingClientRect();
+                const x = (e.clientX - r.left)/r.width - 0.5;
+                const y = (e.clientY - r.top)/r.height - 0.5;
+                frame.style.transform = `perspective(900px) rotateY(${x*4}deg) rotateX(${-y*4}deg)`;
+            });
+            frame.addEventListener('mouseleave', () => { frame.style.transform = 'none'; });
+        }
+
+        // 3. Unique Concepts
+        const conceptsSection = document.getElementById('concepts-section');
+        const conceptsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(en => { if(en.isIntersecting) { conceptsSection.classList.add('in'); conceptsObserver.disconnect(); } });
+        }, { threshold: 0.25 });
+        if(conceptsSection) conceptsObserver.observe(conceptsSection);
+
+        // 4. Horizontal Scroll
+        const horizontalSection = document.querySelector('.horizontal-scroll-section');
+        const hContent = document.getElementById('h-content');
+        
+        window.addEventListener('scroll', () => {
+            if(!horizontalSection || !hContent) return;
+            const rect = horizontalSection.getBoundingClientRect();
+            const maxScroll = horizontalSection.offsetHeight - window.innerHeight;
+            
+            let progress = Math.abs(rect.top) / maxScroll;
+            if (rect.top > 0) progress = 0;
+            else if (rect.bottom < window.innerHeight) progress = 1;
+
+            const translatePercent = progress * 66.666;
+            hContent.style.transform = `translateX(-${translatePercent}%)`;
+        });
+
+        // 5. Footer Animations
+        const footerEls = document.querySelectorAll('.rise');
+        const footerIo = new IntersectionObserver((entries)=>{
+            entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); footerIo.unobserve(en.target); } });
+        }, {threshold:0.15});
+        footerEls.forEach((el,i)=>{ el.style.transitionDelay = (i*0.08)+'s'; footerIo.observe(el); });
+    </script>
+</body>
+</html>
